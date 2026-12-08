@@ -41,7 +41,7 @@ export function Modal({
       <div
         className={`w-full ${maxWidthClass} rounded-2xl glass-card shadow-2xl overflow-hidden flex flex-col max-h-[90vh]`}
       >
-        <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-slate-300/60">
+        <div className="flex items-start justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-300/60">
           <div>
             <h2 id="modal-title" className="text-lg font-semibold text-[#07090F]">
               {title}
@@ -59,7 +59,7 @@ export function Modal({
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="px-6 py-5 overflow-y-auto">{children}</div>
+        <div className="px-4 sm:px-6 py-4 sm:py-5 overflow-y-auto">{children}</div>
       </div>
     </div>
   );

@@ -370,7 +370,10 @@ export function PosTerminal() {
         </div>
 
         {/* Right Panel: Studio Spotlight Sticky Shopping Cart & Checkout */}
-        <div className="lg:col-span-4 lg:sticky lg:top-22 studio-card-bg text-white rounded-2xl border border-white/20 shadow-2xl overflow-hidden flex flex-col">
+        <div
+          id="pos-cart"
+          className="lg:col-span-4 lg:sticky lg:top-22 studio-card-bg text-white rounded-2xl border border-white/20 shadow-2xl overflow-hidden flex flex-col"
+        >
           <div className="px-5 py-4 bg-white/8 backdrop-blur-md border-b border-white/12 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="h-8 w-8 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
@@ -491,6 +494,29 @@ export function PosTerminal() {
         </div>
       </div>
 
+      {/* Mobile Floating Cart Bar */}
+      {enrichedCart.length > 0 && (
+        <div className="lg:hidden fixed bottom-3 inset-x-3 z-30">
+          <button
+            type="button"
+            onClick={() => {
+              document
+                .getElementById('pos-cart')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="w-full glass-btn-primary rounded-2xl px-4 py-3 flex items-center justify-between text-white shadow-xl cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-2 text-sm font-semibold">
+              <ShoppingCart className="h-4 w-4" />
+              {cartItemCount} item(s) in Cart
+            </span>
+            <span className="text-sm font-bold">
+              {formatCurrency(cartTotal)} • View Cart ↓
+            </span>
+          </button>
+        </div>
+      )}
+
       {/* Sale Summary & Confirm Modal */}
       <Modal
         open={reviewOpen}
@@ -507,7 +533,7 @@ export function PosTerminal() {
             </div>
           )}
 
-          <div className="border border-slate-300/60 rounded-xl overflow-hidden bg-white/50">
+          <div className="border border-slate-300/60 rounded-xl overflow-x-auto bg-white/50">
             <table className="w-full text-sm">
               <thead className="bg-slate-900/5 border-b border-slate-300/60 text-left text-xs font-semibold text-slate-700 uppercase">
                 <tr>
