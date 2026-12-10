@@ -50,8 +50,8 @@ export function WorkerShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen studio-panel-bg flex flex-col">
       {/* Top Navbar */}
       <header className="sticky top-0 z-20 bg-[#08777D] backdrop-blur-xl border-b border-white/12 text-white shadow-md">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 sm:gap-7">
+        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-7 min-w-0">
             <Link href="/worker" className="flex items-center gap-2.5 shrink-0">
               <div className="h-9 w-9 rounded-xl bg-white text-[#009A9F] flex items-center justify-center shadow-xs">
                 <Store className="h-5 w-5" />
@@ -78,7 +78,7 @@ export function WorkerShell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                    className={`inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                       isActive
                         ? 'bg-white text-[#009A9F] shadow-xs'
                         : 'text-blue-100 hover:text-white hover:bg-white/10'

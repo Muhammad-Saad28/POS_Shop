@@ -39,9 +39,9 @@ export default function RootLayout({
           href="https://3dotcreatives.agency/"
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed bottom-3 right-3 z-40 flex flex-col items-center gap-1 select-none group [perspective:600px] cursor-pointer"
+          className="fixed bottom-2 right-2 sm:bottom-3 sm:right-3 z-40 flex flex-col items-center gap-0.5 sm:gap-1 select-none group [perspective:600px] cursor-pointer"
         >
-          <div className="h-11 w-11 rounded-full overflow-hidden border-2 border-white shadow-md bg-white transition-all duration-300 ease-out group-hover:[transform:rotateX(12deg)_rotateY(-12deg)_scale(1.12)] group-hover:shadow-xl">
+          <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-full overflow-hidden border-2 border-white shadow-md bg-white transition-all duration-300 ease-out group-hover:[transform:rotateX(12deg)_rotateY(-12deg)_scale(1.12)] group-hover:shadow-xl">
             <img
               src="/logo.jpeg"
               alt="3dotcreatives logo"
