@@ -43,7 +43,7 @@ export default function RootLayout({
         >
           <div className="h-11 w-11 rounded-full overflow-hidden border-2 border-white shadow-md bg-white transition-all duration-300 ease-out group-hover:[transform:rotateX(12deg)_rotateY(-12deg)_scale(1.12)] group-hover:shadow-xl">
             <img
-              src="/logo.JPEG"
+              src="/logo.jpeg"
               alt="3dotcreatives logo"
               className="h-full w-full object-cover"
             />
