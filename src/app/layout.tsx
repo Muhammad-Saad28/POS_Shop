@@ -35,6 +35,23 @@ export default function RootLayout({
         className="min-h-full bg-[#F8FAFC] text-slate-900 flex flex-col"
       >
         <PosProvider>{children}</PosProvider>
+        <a
+          href="https://3dotcreatives.agency/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="fixed bottom-3 right-3 z-40 flex flex-col items-center gap-1 select-none group [perspective:600px] cursor-pointer"
+        >
+          <div className="h-11 w-11 rounded-full overflow-hidden border-2 border-white shadow-md bg-white transition-all duration-300 ease-out group-hover:[transform:rotateX(12deg)_rotateY(-12deg)_scale(1.12)] group-hover:shadow-xl">
+            <img
+              src="/logo.JPEG"
+              alt="3dotcreatives logo"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <span className="text-[10px] font-semibold text-[#172337] bg-white/85 backdrop-blur-sm px-2 py-0.5 rounded-full border border-[#E2E8F0] shadow-xs transition-transform duration-300 ease-out group-hover:translate-y-0.5">
+            Powered by 3dotcreatives
+          </span>
+        </a>
       </body>
     </html>
   );

@@ -176,7 +176,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex">
       {/* Left Sidebar Panel (Desktop) */}
-      <aside className="hidden lg:flex lg:w-68 lg:flex-col lg:fixed lg:inset-y-0 bg-[#08777D] text-white z-30 shadow-lg">
+      <aside
+        className="hidden lg:flex lg:w-68 lg:flex-col lg:fixed lg:inset-y-0 bg-[#08777D] text-white z-30 shadow-lg bg-cover bg-center"
+        style={{
+          backgroundImage: "url('/gaussain2.jpg')",
+        }}
+      >
         <div className="h-16 px-5 flex items-center gap-3 border-b border-white/10">
           <div className="h-9 w-9 rounded-xl bg-white text-[#009A9F] flex items-center justify-center shadow-xs">
             <Store className="h-5 w-5" />
@@ -218,7 +223,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative w-72 max-w-[82vw] bg-[#08777D] text-white h-full flex flex-col shadow-2xl z-10">
+          <aside
+            className="relative w-72 max-w-[82vw] bg-[#08777D] text-white h-full flex flex-col shadow-2xl z-10 bg-cover bg-center"
+            style={{
+              backgroundImage: "url('/gaussain2.jpg')",
+            }}
+          >
             <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-2.5">
                 <div className="h-8 w-8 rounded-xl bg-white text-[#009A9F] flex items-center justify-center">

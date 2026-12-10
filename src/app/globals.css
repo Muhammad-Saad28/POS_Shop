@@ -39,18 +39,32 @@ body {
 
 .studio-panel-bg {
   background-color: #f1f6f7;
+  background-image: url('/gaussian.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 .studio-card-bg {
   background-color: #08777d;
+  background-image:
+    linear-gradient(160deg, rgba(8, 119, 125, 0.72) 0%, rgba(0, 154, 159, 0.78) 100%),
+    url('/gaussian.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
-/* Clean White Cards & Panels */
+/* Clean White Cards & Panels with gaussian1.jpg */
 .glass-card,
 .card-glass {
   position: relative;
   isolation: isolate;
   background-color: #ffffff;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.58) 100%),
+    url('/gaussian1.jpg');
+  background-size: cover;
+  background-position: center;
   border: 1px solid #e2e8f0;
   box-shadow: 0 2px 12px -2px rgba(23, 35, 55, 0.06);
   color: #172337;
