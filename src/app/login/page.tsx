@@ -13,40 +13,9 @@ import {
 } from 'lucide-react';
 import { usePos } from '@/context/PosContext';
 
-const DEMO_CREDENTIALS = [
-  {
-    label: 'Shop Admin',
-    name: 'Tariq Mehmood',
-    username: 'admin',
-    password: 'admin123',
-    role: 'Admin',
-  },
-  {
-    label: 'Worker 1',
-    name: 'Ayesha Khan',
-    username: 'ayesha',
-    password: 'worker123',
-    role: 'Worker',
-  },
-  {
-    label: 'Worker 2',
-    name: 'Bilal Ahmed',
-    username: 'bilal',
-    password: 'worker123',
-    role: 'Worker',
-  },
-  {
-    label: 'Worker 3',
-    name: 'Usman Raza',
-    username: 'usman',
-    password: 'worker123',
-    role: 'Worker',
-  },
-];
-
 export default function LoginPage() {
   const router = useRouter();
-  const { currentUser, isHydrated, login } = usePos();
+  const { store, currentUser, isHydrated, login } = usePos();
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -204,34 +173,44 @@ export default function LoginPage() {
             </p>
 
             <div className="space-y-2.5">
-              {DEMO_CREDENTIALS.map((cred) => (
-                <button
-                  key={cred.username}
-                  type="button"
-                  onClick={() => handleQuickFill(cred.username, cred.password)}
-                  className="w-full text-left rounded-2xl border border-white/15 bg-white/8 hover:bg-white/14 hover:border-white/30 p-3.5 transition-all cursor-pointer group"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-white">
-                      {cred.name}
-                    </span>
-                    <span
-                      className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
-                        cred.role === 'Admin'
-                          ? 'bg-white text-[#172554]'
-                          : 'bg-blue-400/20 text-[#929EAF] border border-blue-300/20'
-                      }`}
+              {store.users.filter((u) => u.status === 'active').length === 0 ? (
+                <div className="rounded-2xl border border-white/15 bg-white/8 p-4 text-xs text-white/80">
+                  No active accounts found in database. Run{' '}
+                  <span className="font-mono">database/schema.sql</span> and
+                  configure <span className="font-mono">DATABASE_URL</span>.
+                </div>
+              ) : (
+                store.users
+                  .filter((u) => u.status === 'active')
+                  .map((cred) => (
+                    <button
+                      key={cred.id}
+                      type="button"
+                      onClick={() => handleQuickFill(cred.username, cred.password)}
+                      className="w-full text-left rounded-2xl border border-white/15 bg-white/8 hover:bg-white/14 hover:border-white/30 p-3.5 transition-all cursor-pointer group"
                     >
-                      {cred.role}
-                    </span>
-                  </div>
-                  <div className="mt-1.5 flex items-center gap-3 text-xs text-[#929EAF] font-mono">
-                    <span>user: {cred.username}</span>
-                    <span>•</span>
-                    <span>pass: {cred.password}</span>
-                  </div>
-                </button>
-              ))}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold text-white">
+                          {cred.fullName}
+                        </span>
+                        <span
+                          className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                            cred.role === 'admin'
+                              ? 'bg-white text-[#08777D]'
+                              : 'bg-white/15 text-white border border-white/25'
+                          }`}
+                        >
+                          {cred.role === 'admin' ? 'Admin' : 'Worker'}
+                        </span>
+                      </div>
+                      <div className="mt-1.5 flex items-center gap-3 text-xs text-white/80 font-mono">
+                        <span>user: {cred.username}</span>
+                        <span>•</span>
+                        <span>pass: {cred.password}</span>
+                      </div>
+                    </button>
+                  ))
+              )}
             </div>
           </div>
 

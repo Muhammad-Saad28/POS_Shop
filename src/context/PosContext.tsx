@@ -269,6 +269,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       const res = posService.createCategory(store, input);
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data.store);
+      syncApi('/api/categories', 'POST', res.data.category);
       return { ok: true, data: res.data.category };
     },
     [store, commitStore]
@@ -279,6 +280,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       const res = posService.updateCategory(store, id, input);
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data.store);
+      syncApi(`/api/categories/${id}`, 'PATCH', res.data.category);
       return { ok: true, data: res.data.category };
     },
     [store, commitStore]
@@ -289,6 +291,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       const res = posService.deleteCategory(store, id, reassignCategoryId);
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data);
+      syncApi(`/api/categories/${id}`, 'DELETE');
       return { ok: true };
     },
     [store, commitStore]
@@ -299,6 +302,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       const res = posService.createProduct(store, input);
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data.store);
+      syncApi('/api/products', 'POST', res.data.product);
       return { ok: true, data: res.data.product };
     },
     [store, commitStore]
@@ -309,6 +313,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       const res = posService.updateProduct(store, id, input);
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data.store);
+      syncApi(`/api/products/${id}`, 'PATCH', res.data.product);
       return { ok: true, data: res.data.product };
     },
     [store, commitStore]
@@ -319,6 +324,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       const res = posService.deleteProduct(store, id);
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data);
+      syncApi(`/api/products/${id}`, 'DELETE');
       return { ok: true };
     },
     [store, commitStore]
@@ -329,6 +335,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       const res = posService.createWorker(store, input);
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data.store);
+      syncApi('/api/workers', 'POST', res.data.worker);
       return { ok: true, data: res.data.worker };
     },
     [store, commitStore]
@@ -339,6 +346,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       const res = posService.updateWorker(store, id, input);
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data.store);
+      syncApi(`/api/workers/${id}`, 'PATCH', res.data.worker);
       return { ok: true, data: res.data.worker };
     },
     [store, commitStore]
@@ -349,6 +357,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       const res = posService.toggleWorkerStatus(store, id);
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data.store);
+      syncApi(`/api/workers/${id}`, 'PATCH', res.data.worker);
       return { ok: true, data: res.data.worker };
     },
     [store, commitStore]
@@ -368,6 +377,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       );
       if (!res.ok || !res.data) return { ok: false, error: res.error };
       commitStore(res.data.store);
+      syncApi('/api/sales', 'POST', res.data.sale);
       return { ok: true, data: res.data.sale };
     },
     [currentUser, commitStore]

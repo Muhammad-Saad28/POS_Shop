@@ -1,37 +1,31 @@
 import { NextResponse } from 'next/server';
-import { getPool } from '@/lib/db';
+import { getSupabaseConfig, supabaseFetch } from '@/lib/supabaseRest';
 import { Product } from '@/types/pos';
 
 export async function POST(req: Request) {
-  const pool = getPool();
-  if (!pool) {
+  if (!getSupabaseConfig()) {
     return NextResponse.json({ ok: false, error: 'DB not configured' }, { status: 503 });
   }
-  try {
-    const p = (await req.json()) as Product;
-    await pool.query(
-      `INSERT INTO products (
-        id, name, sku, category_id, purchase_price, selling_price,
-        stock_quantity, low_stock_threshold, description, created_at, updated_at, is_demo
-      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
-      [
-        p.id,
-        p.name,
-        p.sku ?? null,
-        p.categoryId,
-        p.purchasePrice,
-        p.sellingPrice,
-        p.stockQuantity,
-        p.lowStockThreshold,
-        p.description ?? null,
-        p.createdAt,
-        p.updatedAt,
-        Boolean(p.isDemo),
-      ]
-    );
-    return NextResponse.json({ ok: true, data: p });
-  } catch (err) {
-    console.error('POST /api/products failed:', err);
-    return NextResponse.json({ ok: false, error: 'Failed to create product' }, { status: 500 });
+  const p = (await req.json()) as Product;
+  const res = await supabaseFetch('products', {
+    method: 'POST',
+    body: JSON.stringify({
+      id: p.id,
+      name: p.name,
+      sku: p.sku ?? null,
+      category_id: p.categoryId,
+      purchase_price: p.purchasePrice,
+      selling_price: p.sellingPrice,
+      stock_quantity: p.stockQuantity,
+      low_stock_threshold: p.lowStockThreshold,
+      description: p.description ?? null,
+      created_at: p.createdAt,
+      updated_at: p.updatedAt,
+      is_demo: Boolean(p.isDemo),
+    }),
+  });
+  if (!res.ok) {
+    return NextResponse.json({ ok: false, error: res.error }, { status: 500 });
   }
+  return NextResponse.json({ ok: true, data: p });
 }

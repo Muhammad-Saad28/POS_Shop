@@ -1,22 +1,25 @@
 import { NextResponse } from 'next/server';
-import { getPool } from '@/lib/db';
+import { getSupabaseConfig, supabaseFetch } from '@/lib/supabaseRest';
 import { Category } from '@/types/pos';
 
 export async function POST(req: Request) {
-  const pool = getPool();
-  if (!pool) {
+  if (!getSupabaseConfig()) {
     return NextResponse.json({ ok: false, error: 'DB not configured' }, { status: 503 });
   }
-  try {
-    const c = (await req.json()) as Category;
-    await pool.query(
-      `INSERT INTO categories (id, name, description, created_at, updated_at, is_demo)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
-      [c.id, c.name, c.description ?? null, c.createdAt, c.updatedAt, Boolean(c.isDemo)]
-    );
-    return NextResponse.json({ ok: true, data: c });
-  } catch (err) {
-    console.error('POST /api/categories failed:', err);
-    return NextResponse.json({ ok: false, error: 'Failed to create category' }, { status: 500 });
+  const c = (await req.json()) as Category;
+  const res = await supabaseFetch('categories', {
+    method: 'POST',
+    body: JSON.stringify({
+      id: c.id,
+      name: c.name,
+      description: c.description ?? null,
+      created_at: c.createdAt,
+      updated_at: c.updatedAt,
+      is_demo: Boolean(c.isDemo),
+    }),
+  });
+  if (!res.ok) {
+    return NextResponse.json({ ok: false, error: res.error }, { status: 500 });
   }
+  return NextResponse.json({ ok: true, data: c });
 }

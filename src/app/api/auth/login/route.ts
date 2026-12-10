@@ -1,11 +1,22 @@
 import { NextResponse } from 'next/server';
-import { getPool } from '@/lib/db';
+import { getSupabaseConfig, supabaseFetch } from '@/lib/supabaseRest';
+
+interface UserRow {
+  id: string;
+  full_name: string;
+  username: string;
+  password: string;
+  role: 'admin' | 'worker';
+  status: 'active' | 'inactive';
+  created_at: string;
+  updated_at: string;
+  is_demo: boolean;
+}
 
 export async function POST(req: Request) {
-  const pool = getPool();
-  if (!pool) {
+  if (!getSupabaseConfig()) {
     return NextResponse.json(
-      { ok: false, error: 'DATABASE_URL is not configured' },
+      { ok: false, error: 'Supabase environment variables are not configured' },
       { status: 503 }
     );
   }
@@ -25,23 +36,19 @@ export async function POST(req: Request) {
       );
     }
 
-    const res = await pool.query(
-      `SELECT id, full_name, username, password, role, status, created_at, updated_at, is_demo
-       FROM users
-       WHERE LOWER(username) = $1
-       LIMIT 1`,
-      [username]
+    const res = await supabaseFetch<UserRow[]>(
+      `users?select=*&username=ilike.${encodeURIComponent(username)}&limit=1`
     );
 
-    if (res.rows.length === 0) {
+    if (!res.ok) {
       return NextResponse.json(
-        { ok: false, error: 'Invalid username or password.' },
-        { status: 401 }
+        { ok: false, error: res.error ?? 'Authentication error.' },
+        { status: 500 }
       );
     }
 
-    const row = res.rows[0];
-    if (row.password !== password) {
+    const row = res.data?.[0];
+    if (!row || row.password !== password) {
       return NextResponse.json(
         { ok: false, error: 'Invalid username or password.' },
         { status: 401 }

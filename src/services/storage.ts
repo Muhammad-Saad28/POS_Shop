@@ -1,8 +1,17 @@
-import { createSeedData } from '@/data/seedData';
 import { Category, PosStoreData, Product, Sale, Session, User } from '@/types/pos';
 
-const STORE_KEY = 'shoppos_pk_store_v3';
+const STORE_KEY = 'shoppos_pk_store_v4';
 const SESSION_KEY = 'shoppos_pk_session_v2';
+
+function createEmptyStore(): PosStoreData {
+  return {
+    version: 1,
+    users: [],
+    categories: [],
+    products: [],
+    sales: [],
+  };
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -97,35 +106,25 @@ export interface StorageLoadResult {
 export const storageService = {
   loadStore(): StorageLoadResult {
     if (typeof window === 'undefined') {
-      return { data: createSeedData(), recoveredFromCorruption: false };
+      return { data: createEmptyStore(), recoveredFromCorruption: false };
     }
 
     try {
       const rawText = window.localStorage.getItem(STORE_KEY);
       if (!rawText) {
-        const seeded = createSeedData();
-        window.localStorage.setItem(STORE_KEY, JSON.stringify(seeded));
-        return { data: seeded, recoveredFromCorruption: false };
+        return { data: createEmptyStore(), recoveredFromCorruption: false };
       }
 
       const parsed: unknown = JSON.parse(rawText);
       const validated = validateStoreData(parsed);
 
       if (!validated) {
-        const seeded = createSeedData();
-        window.localStorage.setItem(STORE_KEY, JSON.stringify(seeded));
-        return { data: seeded, recoveredFromCorruption: true };
+        return { data: createEmptyStore(), recoveredFromCorruption: true };
       }
 
       return { data: validated, recoveredFromCorruption: false };
     } catch {
-      const seeded = createSeedData();
-      try {
-        window.localStorage.setItem(STORE_KEY, JSON.stringify(seeded));
-      } catch {
-        // Ignore quota/storage errors in restricted environments
-      }
-      return { data: seeded, recoveredFromCorruption: true };
+      return { data: createEmptyStore(), recoveredFromCorruption: true };
     }
   },
 
@@ -140,15 +139,15 @@ export const storageService = {
   },
 
   resetStore(): PosStoreData {
-    const seeded = createSeedData();
+    const empty = createEmptyStore();
     if (typeof window !== 'undefined') {
       try {
-        window.localStorage.setItem(STORE_KEY, JSON.stringify(seeded));
+        window.localStorage.removeItem(STORE_KEY);
       } catch {
         // Ignore storage write error
       }
     }
-    return seeded;
+    return empty;
   },
 
   loadSession(): Session | null {

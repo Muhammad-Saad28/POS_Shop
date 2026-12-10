@@ -1,67 +1,70 @@
 import { NextResponse } from 'next/server';
-import { getPool } from '@/lib/db';
+import { getSupabaseConfig, supabaseFetch } from '@/lib/supabaseRest';
 import { Sale } from '@/types/pos';
 
 export async function POST(req: Request) {
-  const pool = getPool();
-  if (!pool) {
+  if (!getSupabaseConfig()) {
     return NextResponse.json({ ok: false, error: 'DB not configured' }, { status: 503 });
   }
 
-  const client = await pool.connect();
-  try {
-    const sale = (await req.json()) as Sale;
-    await client.query('BEGIN');
+  const sale = (await req.json()) as Sale;
 
-    await client.query(
-      `INSERT INTO sales (id, worker_id, worker_name, total_amount, total_items, created_at, is_demo)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-      [
-        sale.id,
-        sale.workerId,
-        sale.workerName,
-        sale.totalAmount,
-        sale.totalItems,
-        sale.createdAt,
-        Boolean(sale.isDemo),
-      ]
-    );
+  const saleRes = await supabaseFetch('sales', {
+    method: 'POST',
+    body: JSON.stringify({
+      id: sale.id,
+      worker_id: sale.workerId,
+      worker_name: sale.workerName,
+      total_amount: sale.totalAmount,
+      total_items: sale.totalItems,
+      created_at: sale.createdAt,
+      is_demo: Boolean(sale.isDemo),
+    }),
+  });
 
-    for (const item of sale.items) {
-      await client.query(
-        `INSERT INTO sale_items (
-          sale_id, product_id, product_name, product_sku, category_id, category_name,
-          unit_price, purchase_price, quantity, subtotal
-        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
-        [
-          sale.id,
-          item.productId,
-          item.productName,
-          item.productSku ?? null,
-          item.categoryId ?? null,
-          item.categoryName ?? null,
-          item.unitPrice,
-          item.purchasePrice,
-          item.quantity,
-          item.subtotal,
-        ]
-      );
+  if (!saleRes.ok) {
+    return NextResponse.json({ ok: false, error: saleRes.error }, { status: 500 });
+  }
 
-      await client.query(
-        `UPDATE products
-         SET stock_quantity = GREATEST(0, stock_quantity - $2), updated_at = NOW()
-         WHERE id = $1`,
-        [item.productId, item.quantity]
-      );
+  if (sale.items.length > 0) {
+    const itemsRes = await supabaseFetch('sale_items', {
+      method: 'POST',
+      body: JSON.stringify(
+        sale.items.map((item) => ({
+          sale_id: sale.id,
+          product_id: item.productId,
+          product_name: item.productName,
+          product_sku: item.productSku ?? null,
+          category_id: item.categoryId ?? null,
+          category_name: item.categoryName ?? null,
+          unit_price: item.unitPrice,
+          purchase_price: item.purchasePrice,
+          quantity: item.quantity,
+          subtotal: item.subtotal,
+        }))
+      ),
+    });
+
+    if (!itemsRes.ok) {
+      return NextResponse.json({ ok: false, error: itemsRes.error }, { status: 500 });
     }
 
-    await client.query('COMMIT');
-    return NextResponse.json({ ok: true, data: sale });
-  } catch (err) {
-    await client.query('ROLLBACK');
-    console.error('POST /api/sales failed:', err);
-    return NextResponse.json({ ok: false, error: 'Failed to record sale' }, { status: 500 });
-  } finally {
-    client.release();
+    for (const item of sale.items) {
+      const prodRes = await supabaseFetch<Array<{ stock_quantity: number }>>(
+        `products?select=stock_quantity&id=eq.${encodeURIComponent(item.productId)}&limit=1`
+      );
+      const currentStock = prodRes.data?.[0]?.stock_quantity;
+      if (typeof currentStock === 'number') {
+        await supabaseFetch(`products?id=eq.${encodeURIComponent(item.productId)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            stock_quantity: Math.max(0, currentStock - item.quantity),
+            updated_at: new Date().toISOString(),
+          }),
+        });
+      }
+    }
   }
+
+  return NextResponse.json({ ok: true, data: sale });
 }
