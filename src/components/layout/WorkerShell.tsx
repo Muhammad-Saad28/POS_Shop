@@ -49,7 +49,12 @@ export function WorkerShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen studio-panel-bg flex flex-col">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-20 bg-[#08777D] backdrop-blur-xl border-b border-white/12 text-white shadow-md">
+      <header
+        className="sticky top-0 z-20 bg-[#08777D] backdrop-blur-xl border-b border-white/12 text-white shadow-md bg-cover bg-center"
+        style={{
+          backgroundImage: "url('/gaussain2.jpg')",
+        }}
+      >
         <div className="max-w-[1440px] mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-7 min-w-0">
             <Link href="/worker" className="flex items-center gap-2.5 shrink-0">

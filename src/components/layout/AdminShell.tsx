@@ -272,7 +272,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       {/* Right Workspace Area with Studio Spotlight Background */}
       <div className="flex-1 lg:pl-68 flex flex-col min-w-0 studio-panel-bg">
         {/* Top Navbar */}
-        <header className="sticky top-0 z-20 h-14 bg-glass px-4 sm:px-6 flex items-center justify-between gap-4 shadow-xs text-[#172337]">
+        <header
+          className="sticky top-0 z-20 h-14 border-b border-[#E2E8F0] px-4 sm:px-6 flex items-center justify-between gap-4 shadow-xs text-[#172337] bg-cover bg-center"
+          style={{
+            backgroundImage: "url('/gaussain2.jpg')",
+          }}
+        >
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
