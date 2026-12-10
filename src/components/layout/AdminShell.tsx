@@ -273,7 +273,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="flex-1 lg:pl-68 flex flex-col min-w-0 studio-panel-bg">
         {/* Top Navbar */}
         <header
-          className="sticky top-0 z-20 h-14 border-b border-[#E2E8F0] px-4 sm:px-6 flex items-center justify-between gap-4 shadow-xs text-[#172337] bg-cover bg-center"
+          className="sticky top-0 z-20 h-14 border-b border-white/15 px-4 sm:px-6 flex items-center justify-between gap-4 shadow-xs text-white bg-cover bg-center"
           style={{
             backgroundImage: "url('/gaussain2.jpg')",
           }}
@@ -283,20 +283,20 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 rounded-xl text-[#172337] hover:bg-[#E5F5F5] hover:text-[#009A9F]"
+              className="lg:hidden p-2 rounded-xl text-white hover:bg-white/15"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
-                <h1 className="text-base sm:text-lg font-bold text-[#172337] truncate">
+                <h1 className="text-base sm:text-lg font-bold text-white truncate">
                   {activeItem.label}
                 </h1>
-                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#E5F5F5] border border-[#009A9F]/20 text-[#009A9F]">
+                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/15 border border-white/25 text-white">
                   PKR (Rs.)
                 </span>
               </div>
-              <p className="hidden sm:block text-xs text-[#64748B] truncate">
+              <p className="hidden sm:block text-xs text-white/80 truncate">
                 {activeItem.description}
               </p>
             </div>
@@ -313,15 +313,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               </Link>
             )}
 
-            <div className="flex items-center gap-2.5 pl-2 sm:border-l border-slate-200">
-              <div className="h-9 w-9 rounded-xl bg-[#E5F5F5] border border-[#009A9F]/25 text-[#009A9F] text-xs font-bold flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-2.5 pl-2 sm:border-l border-white/20">
+              <div className="h-9 w-9 rounded-xl bg-white/20 border border-white/30 text-white text-xs font-bold flex items-center justify-center shrink-0">
                 {getInitials(currentUser?.fullName)}
               </div>
               <div className="hidden sm:flex flex-col">
-                <span className="text-sm font-semibold text-[#172337] leading-tight">
+                <span className="text-sm font-semibold text-white leading-tight">
                   {currentUser?.fullName}
                 </span>
-                <span className="text-[11px] font-medium text-[#64748B]">
+                <span className="text-[11px] font-medium text-white/80">
                   Shop Admin
                 </span>
               </div>
