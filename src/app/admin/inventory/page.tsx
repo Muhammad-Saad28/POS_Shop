@@ -291,7 +291,7 @@ export default function InventoryPage() {
                     <td className="px-5 py-3.5 text-right text-slate-800 whitespace-nowrap">
                       {formatCurrency(product.purchasePrice)}
                     </td>
-                    <td className="px-5 py-3.5 text-right font-semibold text-[#146BFF] whitespace-nowrap">
+                    <td className="px-5 py-3.5 text-right font-semibold text-[#08777D] whitespace-nowrap">
                       {formatCurrency(product.sellingPrice)}
                     </td>
                     <td className="px-5 py-3.5 whitespace-nowrap">
@@ -306,7 +306,7 @@ export default function InventoryPage() {
                           type="button"
                           onClick={() => openEditModal(product)}
                           aria-label={`Edit ${product.name}`}
-                          className="p-2 rounded-lg text-slate-800 hover:text-[#247BFF] hover:bg-white/60 transition-colors cursor-pointer"
+                          className="p-2 rounded-lg text-slate-800 hover:text-[#009A9F] hover:bg-white/60 transition-colors cursor-pointer"
                         >
                           <Edit3 className="h-4 w-4" />
                         </button>

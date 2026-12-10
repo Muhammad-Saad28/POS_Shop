@@ -72,7 +72,7 @@ export default function WorkerSalesHistoryPage() {
                       key={sale.id}
                       className="hover:bg-white/45 transition-colors"
                     >
-                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#146BFF] whitespace-nowrap">
+                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#08777D] whitespace-nowrap">
                         {sale.id}
                       </td>
                       <td className="px-5 py-3.5 text-slate-800 whitespace-nowrap">
@@ -98,7 +98,7 @@ export default function WorkerSalesHistoryPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedSale(sale)}
-                          className="glass-btn-surface inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#146BFF] cursor-pointer"
+                          className="glass-btn-surface inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#08777D] cursor-pointer"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View</span>

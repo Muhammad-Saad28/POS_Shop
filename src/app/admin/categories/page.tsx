@@ -208,7 +208,7 @@ export default function CategoriesPage() {
                     onClick={() => setSelectedCategoryId(cat.id)}
                     className={`p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-[#247BFF]/12 border-l-4 border-l-[#247BFF]'
+                        ? 'bg-[#009A9F]/12 border-l-4 border-l-[#009A9F]'
                         : 'hover:bg-white/45'
                     }`}
                   >
@@ -217,7 +217,7 @@ export default function CategoriesPage() {
                         <p className="text-sm font-semibold text-[#07090F] truncate">
                           {cat.name}
                         </p>
-                        <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-white/75 text-[#146BFF] border border-[#247BFF]/25">
+                        <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-white/75 text-[#08777D] border border-[#009A9F]/25">
                           {count}
                         </span>
                       </div>
@@ -236,7 +236,7 @@ export default function CategoriesPage() {
                         type="button"
                         onClick={() => openEditModal(cat)}
                         aria-label={`Edit ${cat.name}`}
-                        className="p-1.5 rounded-lg text-slate-800 hover:text-[#247BFF] hover:bg-white/70 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-800 hover:text-[#009A9F] hover:bg-white/70 transition-colors cursor-pointer"
                       >
                         <Edit3 className="h-4 w-4" />
                       </button>
@@ -297,7 +297,7 @@ export default function CategoriesPage() {
                             </p>
                           )}
                         </td>
-                        <td className="px-5 py-3 text-right font-semibold text-[#146BFF]">
+                        <td className="px-5 py-3 text-right font-semibold text-[#08777D]">
                           {formatCurrency(product.sellingPrice)}
                         </td>
                         <td className="px-5 py-3">

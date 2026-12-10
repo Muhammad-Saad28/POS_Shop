@@ -140,8 +140,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             onClick={() => setMobileOpen(false)}
             className={`group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
               isActive
-                ? 'bg-[#247BFF] text-white shadow-md shadow-[#247BFF]/25 font-semibold border border-[#A9D4FF]/40'
-                : 'text-[#c2c6d7] hover:bg-white/10 hover:text-white'
+                ? 'bg-[#009A9F] text-white shadow-sm font-semibold border border-white/20'
+                : 'text-white/85 hover:bg-white/12 hover:text-white'
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
@@ -149,7 +149,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 className={`h-4.5 w-4.5 shrink-0 ${
                   isActive
                     ? 'text-white'
-                    : 'text-[#929EAF] group-hover:text-[#A9D4FF]'
+                    : 'text-white/75 group-hover:text-white'
                 }`}
               />
               <span className="truncate">{item.label}</span>
@@ -165,7 +165,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 {lowStockCount}
               </span>
             ) : (
-              isActive && <ChevronRight className="h-4 w-4 text-[#172554]/60 shrink-0" />
+              isActive && <ChevronRight className="h-4 w-4 text-[#009A9F]/60 shrink-0" />
             )}
           </Link>
         );
@@ -176,9 +176,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex">
       {/* Left Sidebar Panel (Desktop) */}
-      <aside className="hidden lg:flex lg:w-68 lg:flex-col lg:fixed lg:inset-y-0 bg-gradient-to-b from-[#172554] to-[#0f172a] text-white z-30 shadow-lg">
+      <aside className="hidden lg:flex lg:w-68 lg:flex-col lg:fixed lg:inset-y-0 bg-[#08777D] text-white z-30 shadow-lg">
         <div className="h-16 px-5 flex items-center gap-3 border-b border-white/10">
-          <div className="h-9 w-9 rounded-xl bg-white text-[#172554] flex items-center justify-center shadow-xs">
+          <div className="h-9 w-9 rounded-xl bg-white text-[#009A9F] flex items-center justify-center shadow-xs">
             <Store className="h-5 w-5" />
           </div>
           <div className="min-w-0">
@@ -218,10 +218,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative w-72 max-w-[82vw] bg-gradient-to-b from-[#172554] to-[#0f172a] text-white h-full flex flex-col shadow-2xl z-10">
+          <aside className="relative w-72 max-w-[82vw] bg-[#08777D] text-white h-full flex flex-col shadow-2xl z-10">
             <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-xl bg-white text-[#172554] flex items-center justify-center">
+                <div className="h-8 w-8 rounded-xl bg-white text-[#009A9F] flex items-center justify-center">
                   <Store className="h-4.5 w-4.5" />
                 </div>
                 <div>
@@ -262,26 +262,26 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       {/* Right Workspace Area with Studio Spotlight Background */}
       <div className="flex-1 lg:pl-68 flex flex-col min-w-0 studio-panel-bg">
         {/* Top Navbar */}
-        <header className="sticky top-0 z-20 h-16 bg-slate-900/55 backdrop-blur-xl border-b border-white/12 px-4 sm:px-6 flex items-center justify-between gap-4 shadow-sm text-white">
+        <header className="sticky top-0 z-20 h-14 bg-glass px-4 sm:px-6 flex items-center justify-between gap-4 shadow-xs text-[#172337]">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 rounded-xl text-blue-100 hover:bg-white/10"
+              className="lg:hidden p-2 rounded-xl text-[#172337] hover:bg-[#E5F5F5] hover:text-[#009A9F]"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
-                <h1 className="text-base sm:text-lg font-bold text-white truncate">
+                <h1 className="text-base sm:text-lg font-bold text-[#172337] truncate">
                   {activeItem.label}
                 </h1>
-                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/12 border border-white/15 text-blue-100">
+                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#E5F5F5] border border-[#009A9F]/20 text-[#009A9F]">
                   PKR (Rs.)
                 </span>
               </div>
-              <p className="hidden sm:block text-xs text-[#929EAF] truncate">
+              <p className="hidden sm:block text-xs text-[#64748B] truncate">
                 {activeItem.description}
               </p>
             </div>
@@ -291,22 +291,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {lowStockCount > 0 && (
               <Link
                 href="/admin/inventory"
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 backdrop-blur-md border border-amber-300/35 text-xs font-semibold text-amber-200 hover:bg-amber-500/30 transition-colors"
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 text-xs font-semibold text-[#92400E] hover:bg-amber-200/80 transition-colors"
               >
-                <AlertTriangle className="h-3.5 w-3.5" />
+                <AlertTriangle className="h-3.5 w-3.5 text-[#F59E0B]" />
                 <span>{lowStockCount} Low Stock</span>
               </Link>
             )}
 
-            <div className="flex items-center gap-2.5 pl-2 sm:border-l border-white/15">
-              <div className="h-9 w-9 rounded-xl bg-white/15 border border-white/25 text-white text-xs font-bold flex items-center justify-center shrink-0 backdrop-blur-sm">
+            <div className="flex items-center gap-2.5 pl-2 sm:border-l border-slate-200">
+              <div className="h-9 w-9 rounded-xl bg-[#E5F5F5] border border-[#009A9F]/25 text-[#009A9F] text-xs font-bold flex items-center justify-center shrink-0">
                 {getInitials(currentUser?.fullName)}
               </div>
               <div className="hidden sm:flex flex-col">
-                <span className="text-sm font-semibold text-white leading-tight">
+                <span className="text-sm font-semibold text-[#172337] leading-tight">
                   {currentUser?.fullName}
                 </span>
-                <span className="text-[11px] font-medium text-blue-200/80">
+                <span className="text-[11px] font-medium text-[#64748B]">
                   Shop Admin
                 </span>
               </div>
@@ -315,7 +315,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={handleLogout}
-              className="glass-btn-light inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white cursor-pointer"
+              className="glass-btn-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#172337] cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">Sign Out</span>

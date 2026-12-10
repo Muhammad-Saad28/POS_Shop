@@ -64,20 +64,13 @@ export default function WorkerDashboardPage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 max-w-md gap-4">
           <StatCard
             title="Today's Sales Count"
             value={stats.todaySalesCount}
             subtitle="Completed by you today"
             icon={ReceiptText}
             tone="navy"
-          />
-          <StatCard
-            title="Today's Revenue Generated"
-            value={formatCurrency(stats.todayRevenue)}
-            subtitle="Your sales total for today"
-            icon={DollarSign}
-            tone="success"
           />
         </div>
 
@@ -93,7 +86,7 @@ export default function WorkerDashboardPage() {
             </div>
             <Link
               href="/worker/sales"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#146BFF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#08777D] hover:underline"
             >
               View All <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -124,7 +117,7 @@ export default function WorkerDashboardPage() {
                       onClick={() => setSelectedSale(sale)}
                       className="hover:bg-white/45 transition-colors cursor-pointer"
                     >
-                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#146BFF]">
+                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#08777D]">
                         {sale.id}
                       </td>
                       <td className="px-5 py-3.5 text-slate-800 whitespace-nowrap">

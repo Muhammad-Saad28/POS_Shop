@@ -32,7 +32,7 @@ export function RouteGuard({ allowedRole, children }: RouteGuardProps) {
     return (
       <div className="min-h-screen studio-panel-bg flex flex-col items-center justify-center p-6">
         <div className="glass-card rounded-2xl px-6 py-4 flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-[#247BFF] text-white flex items-center justify-center shadow-sm">
+          <div className="h-10 w-10 rounded-xl bg-[#009A9F] text-white flex items-center justify-center shadow-sm">
             <Store className="h-5 w-5" />
           </div>
           <div>

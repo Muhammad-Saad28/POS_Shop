@@ -43,7 +43,7 @@ export function SaleDetailsModal({ sale, onClose }: SaleDetailsModalProps) {
             </div>
             <div>
               <p className="text-xs text-slate-800">Total Amount</p>
-              <p className="text-sm font-bold text-[#146BFF] mt-0.5">
+              <p className="text-sm font-bold text-[#08777D] mt-0.5">
                 {formatCurrency(sale.totalAmount)}
               </p>
             </div>
@@ -91,7 +91,7 @@ export function SaleDetailsModal({ sale, onClose }: SaleDetailsModalProps) {
                   >
                     Total
                   </td>
-                  <td className="px-4 py-3 text-right text-base font-bold text-[#146BFF]">
+                  <td className="px-4 py-3 text-right text-base font-bold text-[#08777D]">
                     {formatCurrency(sale.totalAmount)}
                   </td>
                 </tr>

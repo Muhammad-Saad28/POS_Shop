@@ -215,7 +215,7 @@ export default function WorkersPage() {
                       <td className="px-5 py-3.5 text-right text-slate-700">
                         {stats.count}
                       </td>
-                      <td className="px-5 py-3.5 text-right font-semibold text-[#146BFF]">
+                      <td className="px-5 py-3.5 text-right font-semibold text-[#08777D]">
                         {formatCurrency(stats.revenue)}
                       </td>
                       <td className="px-5 py-3.5 text-right whitespace-nowrap">
@@ -232,7 +232,7 @@ export default function WorkersPage() {
                             type="button"
                             onClick={() => openEditModal(worker)}
                             aria-label={`Edit ${worker.fullName}`}
-                            className="p-2 rounded-lg text-slate-800 hover:text-[#247BFF] hover:bg-white/60 transition-colors cursor-pointer"
+                            className="p-2 rounded-lg text-slate-800 hover:text-[#009A9F] hover:bg-white/60 transition-colors cursor-pointer"
                           >
                             <Edit3 className="h-4 w-4" />
                           </button>
@@ -399,7 +399,7 @@ export default function WorkersPage() {
               <tbody className="divide-y divide-slate-200/70">
                 {historySales.map((sale) => (
                   <tr key={sale.id} className="bg-white/35 hover:bg-white/55 transition-colors">
-                    <td className="px-4 py-2.5 font-mono text-xs font-semibold text-[#146BFF]">
+                    <td className="px-4 py-2.5 font-mono text-xs font-semibold text-[#08777D]">
                       {sale.id}
                     </td>
                     <td className="px-4 py-2.5 text-slate-800 whitespace-nowrap">
@@ -418,7 +418,7 @@ export default function WorkersPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedSale(sale)}
-                        className="p-1.5 rounded-lg text-[#146BFF] hover:bg-white/70 cursor-pointer"
+                        className="p-1.5 rounded-lg text-[#08777D] hover:bg-white/70 cursor-pointer"
                         aria-label={`View ${sale.id}`}
                       >
                         <Eye className="h-4 w-4" />

@@ -28,8 +28,8 @@ export function RevenueChart({ data, height = 280 }: RevenueChartProps) {
         >
           <defs>
             <linearGradient id="shopposRevenueGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#247BFF" stopOpacity={0.32} />
-              <stop offset="95%" stopColor="#247BFF" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="#009A9F" stopOpacity={0.28} />
+              <stop offset="95%" stopColor="#009A9F" stopOpacity={0.02} />
             </linearGradient>
           </defs>
           <CartesianGrid
@@ -39,12 +39,12 @@ export function RevenueChart({ data, height = 280 }: RevenueChartProps) {
           />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 12, fill: '#0F172A', fontWeight: 500 }}
+            tick={{ fontSize: 12, fill: '#172337', fontWeight: 500 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
-            tick={{ fontSize: 12, fill: '#0F172A', fontWeight: 500 }}
+            tick={{ fontSize: 12, fill: '#172337', fontWeight: 500 }}
             axisLine={false}
             tickLine={false}
             width={74}
@@ -53,13 +53,13 @@ export function RevenueChart({ data, height = 280 }: RevenueChartProps) {
           <Tooltip
             contentStyle={{
               backgroundColor: 'rgba(255, 255, 255, 0.96)',
-              borderColor: 'rgba(36, 123, 255, 0.35)',
+              borderColor: 'rgba(0, 156, 166, 0.35)',
               borderRadius: '12px',
               boxShadow: '0 8px 24px rgba(15, 23, 42, 0.14)',
-              color: '#07090F',
+              color: '#172337',
               fontSize: '12px',
             }}
-            labelStyle={{ color: '#146BFF', fontWeight: 600 }}
+            labelStyle={{ color: '#009A9F', fontWeight: 600 }}
             formatter={(value, _name, item) => {
               const num = typeof value === 'number' ? value : Number(value ?? 0);
               const count =
@@ -70,10 +70,10 @@ export function RevenueChart({ data, height = 280 }: RevenueChartProps) {
           <Area
             type="monotone"
             dataKey="revenue"
-            stroke="#247BFF"
+            stroke="#009A9F"
             strokeWidth={2.5}
             fill="url(#shopposRevenueGrad)"
-            activeDot={{ r: 5, fill: '#247BFF', stroke: '#FFFFFF', strokeWidth: 2 }}
+            activeDot={{ r: 5, fill: '#009A9F', stroke: '#FFFFFF', strokeWidth: 2 }}
           />
         </AreaChart>
       </ResponsiveContainer>

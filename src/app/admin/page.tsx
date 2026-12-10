@@ -72,7 +72,7 @@ export default function AdminDashboardPage() {
       {/* Store Overview Banner */}
       <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#146BFF]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#08777D]">
             Store Performance Overview
           </p>
           <h2 className="text-lg sm:text-xl font-bold mt-1 text-[#07090F]">
@@ -181,7 +181,7 @@ export default function AdminDashboardPage() {
                   onClick={() => setPeriod(p)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
                     period === p
-                      ? 'bg-[#247BFF] text-white shadow-2xs'
+                      ? 'bg-[#009A9F] text-white shadow-2xs'
                       : 'text-slate-700 hover:text-[#07090F]'
                   }`}
                 >
@@ -216,16 +216,16 @@ export default function AdminDashboardPage() {
                 </span>
               </div>
 
-              <div className="rounded-xl bg-[#247BFF]/10 border border-[#247BFF]/25 p-3.5 flex items-center justify-between">
+              <div className="rounded-xl bg-[#009A9F]/10 border border-[#009A9F]/25 p-3.5 flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-[#146BFF] font-semibold">
+                  <p className="text-xs text-[#08777D] font-semibold">
                     Live POS Sales
                   </p>
                   <p className="text-lg font-bold text-[#07090F] mt-0.5">
                     {formatCurrency(salesOverview.liveRevenue)}
                   </p>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-[#146BFF] border border-[#247BFF]/30">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-[#08777D] border border-[#009A9F]/30">
                   {salesOverview.liveCount} live
                 </span>
               </div>
@@ -233,7 +233,7 @@ export default function AdminDashboardPage() {
               <div className="rounded-xl bg-white/55 border border-white/75 p-3.5 flex items-center justify-between">
                 <div>
                   <p className="text-xs text-slate-800">Demo Sample Sales</p>
-                  <p className="text-sm font-semibold text-[#0F172A] mt-0.5">
+                  <p className="text-sm font-semibold text-[#172337] mt-0.5">
                     {salesOverview.demoCount} seeded record(s)
                   </p>
                 </div>
@@ -248,7 +248,7 @@ export default function AdminDashboardPage() {
             <span className="text-xs text-slate-800">Full breakdown</span>
             <Link
               href="/admin/reports"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#146BFF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#08777D] hover:underline"
             >
               View Reports <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -270,7 +270,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/reports"
-              className="text-xs font-semibold text-[#146BFF] hover:underline"
+              className="text-xs font-semibold text-[#08777D] hover:underline"
             >
               All products
             </Link>
@@ -290,7 +290,7 @@ export default function AdminDashboardPage() {
                   className="py-3 flex items-center justify-between gap-4"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="h-7 w-7 rounded-lg bg-[#247BFF]/14 border border-[#247BFF]/25 text-[#146BFF] text-xs font-bold flex items-center justify-center shrink-0">
+                    <span className="h-7 w-7 rounded-lg bg-[#009A9F]/14 border border-[#009A9F]/25 text-[#08777D] text-xs font-bold flex items-center justify-center shrink-0">
                       {idx + 1}
                     </span>
                     <div className="min-w-0">
@@ -328,7 +328,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/inventory"
-              className="text-xs font-semibold text-[#146BFF] hover:underline"
+              className="text-xs font-semibold text-[#08777D] hover:underline"
             >
               Manage Inventory
             </Link>
@@ -380,7 +380,7 @@ export default function AdminDashboardPage() {
           </div>
           <Link
             href="/admin/sales"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#146BFF] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#08777D] hover:underline"
           >
             View All Sales <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -412,7 +412,7 @@ export default function AdminDashboardPage() {
                     onClick={() => setSelectedSale(sale)}
                     className="hover:bg-white/45 transition-colors cursor-pointer"
                   >
-                    <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#146BFF]">
+                    <td className="px-5 py-3.5 font-mono text-xs font-semibold text-[#08777D]">
                       {sale.id}
                     </td>
                     <td className="px-5 py-3.5 text-slate-800 whitespace-nowrap">

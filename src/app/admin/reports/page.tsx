@@ -230,7 +230,7 @@ export default function ReportsPage() {
                       <td className="px-5 py-3 text-right font-medium text-slate-700">
                         {item.quantitySold}
                       </td>
-                      <td className="px-5 py-3 text-right font-semibold text-[#146BFF]">
+                      <td className="px-5 py-3 text-right font-semibold text-[#08777D]">
                         {formatCurrency(item.revenue)}
                       </td>
                     </tr>
@@ -266,7 +266,7 @@ export default function ReportsPage() {
                     <td className="px-5 py-3 font-medium text-[#07090F]">
                       {w.workerName}
                       {w.role === 'admin' && (
-                        <span className="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#247BFF]/14 text-[#146BFF] border border-[#247BFF]/25">
+                        <span className="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#009A9F]/14 text-[#08777D] border border-[#009A9F]/25">
                           Admin
                         </span>
                       )}
@@ -281,7 +281,7 @@ export default function ReportsPage() {
                     <td className="px-5 py-3 text-right text-slate-700">
                       {w.salesCount} ({w.itemsSold} items)
                     </td>
-                    <td className="px-5 py-3 text-right font-semibold text-[#146BFF]">
+                    <td className="px-5 py-3 text-right font-semibold text-[#08777D]">
                       {formatCurrency(w.revenue)}
                     </td>
                   </tr>
@@ -328,7 +328,7 @@ export default function ReportsPage() {
           </div>
           <div>
             <p className="text-xs text-slate-800">Potential Retail Value</p>
-            <p className="text-lg font-bold text-[#146BFF]">
+            <p className="text-lg font-bold text-[#08777D]">
               {formatCurrency(stockSummary.inventoryRetailValue)}
             </p>
           </div>

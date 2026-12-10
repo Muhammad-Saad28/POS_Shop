@@ -1,7 +1,7 @@
 import { createSeedData } from '@/data/seedData';
 import { Category, PosStoreData, Product, Sale, Session, User } from '@/types/pos';
 
-const STORE_KEY = 'shoppos_pk_store_v2';
+const STORE_KEY = 'shoppos_pk_store_v3';
 const SESSION_KEY = 'shoppos_pk_session_v2';
 
 function isRecord(value: unknown): value is Record<string, unknown> {

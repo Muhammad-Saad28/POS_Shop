@@ -7,7 +7,7 @@ const TONE_CLASSES: Record<BadgeTone, string> = {
   warning: 'bg-amber-500/15 text-amber-700 border-amber-500/30',
   danger: 'bg-rose-500/15 text-rose-700 border-rose-500/30',
   neutral: 'bg-slate-900/8 text-slate-700 border-slate-300/80',
-  navy: 'bg-[#247BFF]/14 text-[#146BFF] border-[#247BFF]/30',
+  navy: 'bg-[#009A9F]/14 text-[#08777D] border-[#009A9F]/30',
 };
 
 export function Badge({

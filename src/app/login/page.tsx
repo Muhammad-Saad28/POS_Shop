@@ -55,7 +55,11 @@ export default function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    if (!isHydrated || !currentUser) return;
+    if (!isHydrated) return;
+    if (!currentUser) {
+      setIsSubmitting(false);
+      return;
+    }
     router.replace(currentUser.role === 'admin' ? '/admin' : '/worker');
   }, [currentUser, isHydrated, router]);
 
@@ -79,6 +83,7 @@ export default function LoginPage() {
     setUsername(demoUser);
     setPassword(demoPass);
     setError(null);
+    setIsSubmitting(false);
   };
 
   return (
@@ -87,7 +92,7 @@ export default function LoginPage() {
         {/* Left Panel: Card-Blur-BG Sign In Card */}
         <div className="md:col-span-7 glass-card border-0 rounded-none p-6 sm:p-10 flex flex-col justify-center">
           <div className="flex items-center gap-3 mb-7">
-            <div className="h-11 w-11 rounded-2xl bg-[#247BFF] text-white flex items-center justify-center shadow-sm">
+            <div className="h-11 w-11 rounded-2xl bg-[#009A9F] text-white flex items-center justify-center shadow-sm">
               <Store className="h-6 w-6" />
             </div>
             <div>

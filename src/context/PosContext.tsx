@@ -4,6 +4,7 @@ import React, {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useSyncExternalStore,
 } from 'react';
@@ -158,6 +159,17 @@ interface PosContextValue {
 
 const PosContext = createContext<PosContextValue | null>(null);
 
+function syncApi(url: string, method: 'POST' | 'PATCH' | 'DELETE', body?: unknown) {
+  if (typeof window === 'undefined') return;
+  fetch(url, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  }).catch(() => {
+    // Graceful fallback when DATABASE_URL is not configured
+  });
+}
+
 export function PosProvider({ children }: { children: React.ReactNode }) {
   const snapshot = useSyncExternalStore(
     subscribeToStore,
@@ -184,6 +196,22 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       nowTimestamp: Date.now(),
     }));
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/store')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json: { ok?: boolean; data?: PosStoreData } | null) => {
+        if (!active || !json?.ok || !json.data) return;
+        commitStore(json.data);
+      })
+      .catch(() => {
+        // Fallback to localStorage when DB is not configured
+      });
+    return () => {
+      active = false;
+    };
+  }, [commitStore]);
 
   const dismissRecoveredNotice = useCallback(() => {
     updateClientSnapshot((prev) => ({ ...prev, recoveredNotice: false }));

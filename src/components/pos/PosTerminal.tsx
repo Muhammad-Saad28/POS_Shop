@@ -235,7 +235,7 @@ export function PosTerminal() {
                   Tap any in-stock pack to add it to the customer order
                 </p>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/70 text-[#0F172A] border border-slate-300/60">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/70 text-[#172337] border border-slate-300/60">
                 {filteredProducts.length} shown
               </span>
             </div>
@@ -311,24 +311,24 @@ export function PosTerminal() {
                       isOutOfStock
                         ? 'opacity-55 cursor-not-allowed'
                         : isMaxed
-                        ? 'ring-2 ring-[#247BFF]/60 cursor-not-allowed'
+                        ? 'ring-2 ring-[#009A9F]/60 cursor-not-allowed'
                         : inCartQty > 0
-                        ? 'ring-2 ring-[#247BFF] shadow-lg cursor-pointer'
+                        ? 'ring-2 ring-[#009A9F] shadow-lg cursor-pointer'
                         : 'hover:scale-[1.01] cursor-pointer active:scale-[0.99]'
                     }`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-[10px] font-semibold text-[#146BFF] bg-[#247BFF]/12 border border-[#247BFF]/25 px-2 py-0.5 rounded-md uppercase tracking-wider truncate">
+                        <span className="text-[10px] font-semibold text-[#08777D] bg-[#009A9F]/12 border border-[#009A9F]/25 px-2 py-0.5 rounded-md uppercase tracking-wider truncate">
                           {getCategoryName(product.categoryId)}
                         </span>
                         {inCartQty > 0 ? (
-                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#247BFF] text-white shrink-0">
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#009A9F] text-white shrink-0">
                             {inCartQty} in cart
                           </span>
                         ) : (
                           !isOutOfStock && (
-                            <span className="h-6 w-6 rounded-lg bg-white/75 border border-slate-300/70 group-hover:bg-[#247BFF] group-hover:border-[#247BFF] text-[#146BFF] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <span className="h-6 w-6 rounded-lg bg-white/75 border border-slate-300/70 group-hover:bg-[#009A9F] group-hover:border-[#009A9F] text-[#08777D] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                               <Plus className="h-3.5 w-3.5" />
                             </span>
                           )
@@ -345,7 +345,7 @@ export function PosTerminal() {
                     </div>
 
                     <div className="mt-4 pt-3 border-t border-slate-300/50 flex items-center justify-between gap-2">
-                      <span className="text-base font-bold text-[#146BFF]">
+                      <span className="text-base font-bold text-[#08777D]">
                         {formatCurrency(product.sellingPrice)}
                       </span>
                       <span
@@ -484,7 +484,7 @@ export function PosTerminal() {
                 <button
                   type="button"
                   onClick={openSaleSummary}
-                  className="w-full py-3.5 px-4 rounded-xl glass-btn-success text-sm font-bold cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-xl glass-btn-primary text-base font-bold cursor-pointer"
                 >
                   Complete Sale • {formatCurrency(cartTotal)}
                 </button>
@@ -568,7 +568,7 @@ export function PosTerminal() {
           <div className="rounded-xl bg-white/55 border border-white/70 p-4 flex items-center justify-between">
             <div>
               <p className="text-xs text-slate-800">Total ({cartItemCount} items)</p>
-              <p className="text-xl font-bold text-[#146BFF]">
+              <p className="text-xl font-bold text-[#08777D]">
                 {formatCurrency(cartTotal)}
               </p>
             </div>
@@ -590,7 +590,7 @@ export function PosTerminal() {
               type="button"
               disabled={isSubmitting}
               onClick={handleConfirmSale}
-              className="px-5 py-2.5 rounded-xl glass-btn-success disabled:opacity-60 text-sm font-semibold cursor-pointer"
+              className="px-5 py-2.5 rounded-xl glass-btn-primary disabled:opacity-60 text-sm font-semibold cursor-pointer"
             >
               {isSubmitting ? 'Processing...' : 'Confirm & Save Sale'}
             </button>

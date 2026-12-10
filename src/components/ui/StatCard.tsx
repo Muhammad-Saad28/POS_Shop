@@ -10,18 +10,18 @@ interface StatCardProps {
 }
 
 const ICON_BG: Record<NonNullable<StatCardProps['tone']>, string> = {
-  navy: 'bg-[#247BFF]/14 text-[#146BFF] ring-1 ring-[#247BFF]/25 backdrop-blur-sm',
-  success: 'bg-emerald-500/14 text-emerald-700 ring-1 ring-emerald-500/25 backdrop-blur-sm',
-  warning: 'bg-amber-500/14 text-amber-700 ring-1 ring-amber-500/25 backdrop-blur-sm',
-  danger: 'bg-rose-500/14 text-rose-700 ring-1 ring-rose-500/25 backdrop-blur-sm',
-  slate: 'bg-slate-900/10 text-slate-700 ring-1 ring-slate-400/30 backdrop-blur-sm',
+  navy: 'bg-[#E5F5F5] text-[#009A9F] ring-1 ring-[#009A9F]/25',
+  success: 'bg-emerald-50 text-[#16A34A] ring-1 ring-[#16A34A]/25',
+  warning: 'bg-[#FEF3C7] text-[#92400E] ring-1 ring-[#F59E0B]/35',
+  danger: 'bg-red-50 text-[#DC2626] ring-1 ring-[#DC2626]/25',
+  slate: 'bg-slate-100 text-[#64748B] ring-1 ring-slate-300',
 };
 
 const TOP_BAR: Record<NonNullable<StatCardProps['tone']>, string> = {
-  navy: 'bg-[#247BFF]',
-  success: 'bg-[#36C98F]',
+  navy: 'bg-[#009A9F]',
+  success: 'bg-[#16A34A]',
   warning: 'bg-[#F59E0B]',
-  danger: 'bg-rose-500',
+  danger: 'bg-[#DC2626]',
   slate: 'bg-slate-500',
 };
 
@@ -37,10 +37,10 @@ export function StatCard({
       <div className={`absolute inset-x-0 top-0 h-1 ${TOP_BAR[tone]}`} />
       <div className="flex items-start justify-between gap-3 pt-0.5">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-800 truncate">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B] truncate">
             {title}
           </p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-[#07090F]">
+          <p className="mt-2 text-2xl font-bold tracking-tight text-[#172337]">
             {value}
           </p>
           {subtitle && (
