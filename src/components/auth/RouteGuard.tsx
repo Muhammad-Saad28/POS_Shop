@@ -12,23 +12,10 @@ interface RouteGuardProps {
 }
 
 export function RouteGuard({ allowedRole, children }: RouteGuardProps) {
-  const router = useRouter();
-  const { currentUser, isHydrated } = usePos();
+  void allowedRole;
+  const { isHydrated } = usePos();
 
-  useEffect(() => {
-    if (!isHydrated) return;
-
-    if (!currentUser) {
-      router.replace('/login');
-      return;
-    }
-
-    if (currentUser.role !== allowedRole) {
-      router.replace(currentUser.role === 'admin' ? '/admin' : '/worker');
-    }
-  }, [currentUser, isHydrated, allowedRole, router]);
-
-  if (!isHydrated || !currentUser || currentUser.role !== allowedRole) {
+  if (!isHydrated) {
     return (
       <div className="min-h-screen studio-panel-bg flex flex-col items-center justify-center p-6">
         <div className="glass-card rounded-2xl px-6 py-4 flex items-center gap-3">
@@ -37,7 +24,7 @@ export function RouteGuard({ allowedRole, children }: RouteGuardProps) {
           </div>
           <div>
             <p className="font-semibold text-[#07090F]">Bilal Traders</p>
-            <p className="text-xs text-slate-800">Verifying access...</p>
+            <p className="text-xs text-slate-800">Loading workspace...</p>
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import {
   Calendar,
   DollarSign,
+  Lock,
   Package,
   ReceiptText,
   TrendingUp,
@@ -82,8 +83,84 @@ export default function ReportsPage() {
     setEndDate(toLocalDateInputValue(end));
   };
 
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [dashPassword, setDashPassword] = useState('');
+  const [dashError, setDashError] = useState<string | null>(null);
+  const [verifying, setVerifying] = useState(false);
+
+  const handleUnlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setDashError(null);
+    setVerifying(true);
+    try {
+      const res = await fetch('/api/dashboard/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: dashPassword }),
+      });
+      const json = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        setDashError(json.error ?? 'Incorrect dashboard password.');
+      } else {
+        setIsUnlocked(true);
+        setDashPassword('');
+      }
+    } catch {
+      setDashError('Unable to verify password.');
+    } finally {
+      setVerifying(false);
+    }
+  };
+
   return (
     <RouteGuard allowedRole="admin">
+    {!isUnlocked ? (
+      <div className="min-h-[65vh] flex items-center justify-center p-4">
+        <div className="glass-card rounded-2xl p-6 sm:p-8 w-full max-w-md space-y-5">
+          <div className="flex items-center gap-3">
+            <div className="h-11 w-11 rounded-xl bg-[#E5F5F5] text-[#009A9F] flex items-center justify-center">
+              <Lock className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-[#172337]">
+                Reports Locked
+              </h2>
+              <p className="text-xs text-[#64748B]">
+                Enter dashboard password to view financial reports.
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleUnlock} className="space-y-4">
+            {dashError && (
+              <div className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-[#DC2626]">
+                {dashError}
+              </div>
+            )}
+            <div>
+              <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+                Dashboard Password
+              </label>
+              <input
+                type="password"
+                value={dashPassword}
+                onChange={(e) => setDashPassword(e.target.value)}
+                placeholder="Enter dashboard password"
+                className="w-full glass-input rounded-xl px-3.5 py-2.5 text-sm"
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={verifying}
+              className="w-full glass-btn-primary rounded-xl py-2.5 px-4 text-sm font-semibold cursor-pointer disabled:opacity-60"
+            >
+              {verifying ? 'Verifying...' : 'Unlock Reports'}
+            </button>
+          </form>
+        </div>
+      </div>
+    ) : (
     <div className="space-y-6">
       {/* Period Revenue KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -378,6 +455,7 @@ export default function ReportsPage() {
         </div>
       </div>
     </div>
+    )}
     </RouteGuard>
   );
 }

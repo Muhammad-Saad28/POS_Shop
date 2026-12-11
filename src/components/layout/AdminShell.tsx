@@ -183,14 +183,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         }}
       >
         <div className="h-16 px-5 flex items-center gap-3 border-b border-white/10">
-          <div className="h-9 w-9 rounded-xl bg-white text-[#009A9F] flex items-center justify-center shadow-xs">
-            <Store className="h-5 w-5" />
+          <div className="h-11 w-11 rounded-xl overflow-hidden bg-white shadow-xs shrink-0">
+            <img src="/logo1.jpeg" alt="Bilal Traders" className="h-full w-full object-cover" />
           </div>
           <div className="min-w-0">
             <span className="text-base font-bold tracking-tight text-white block leading-tight">
               Bilal Traders
             </span>
-            <p className="text-[11px] font-medium text-blue-200/75 truncate">
+            <p className="text-[11px] font-semibold text-[#0F172A] truncate">
               Pampers &amp; Baby Care • PK
             </p>
           </div>
@@ -252,19 +252,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
             {navLinks}
-            <div className="p-3.5 border-t border-white/10">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  setResetModalOpen(true);
-                }}
-                className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/20 transition-colors"
-              >
-                <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-                <span>Reset Demo Data</span>
-              </button>
-            </div>
           </aside>
         </div>
       )}
@@ -326,15 +313,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </span>
               </div>
             </div>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="glass-btn-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#172337] cursor-pointer"
-            >
-              <LogOut className="h-4 w-4" />
-              <span className="hidden sm:inline">Sign Out</span>
-            </button>
           </div>
         </header>
 

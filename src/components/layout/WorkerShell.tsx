@@ -58,8 +58,8 @@ export function WorkerShell({ children }: { children: React.ReactNode }) {
         <div className="max-w-[1440px] mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-7 min-w-0">
             <Link href="/worker" className="flex items-center gap-2.5 shrink-0">
-              <div className="h-9 w-9 rounded-xl bg-white text-[#009A9F] flex items-center justify-center shadow-xs">
-                <Store className="h-5 w-5" />
+              <div className="h-11 w-11 rounded-xl overflow-hidden bg-white shadow-xs shrink-0">
+                <img src="/logo1.jpeg" alt="Bilal Traders" className="h-full w-full object-cover" />
               </div>
               <div className="hidden sm:block">
                 <span className="text-base font-bold text-white block leading-tight">

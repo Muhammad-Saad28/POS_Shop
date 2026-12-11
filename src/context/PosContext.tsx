@@ -190,10 +190,15 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
     snapshot;
 
   const currentUser = useMemo(() => {
-    if (!sessionUserId) return null;
-    const found = store.users.find((u) => u.id === sessionUserId);
-    if (!found || found.status !== 'active') return null;
-    return found;
+    if (sessionUserId) {
+      const found = store.users.find((u) => u.id === sessionUserId);
+      if (found && found.status === 'active') return found;
+    }
+    return (
+      store.users.find((u) => u.role === 'admin' && u.status === 'active') ??
+      store.users.find((u) => u.status === 'active') ??
+      null
+    );
   }, [sessionUserId, store.users]);
 
   const commitStore = useCallback((next: PosStoreData) => {
