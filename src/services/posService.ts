@@ -719,4 +719,21 @@ export const posService = {
       },
     };
   },
+
+  deleteSale(
+    data: PosStoreData,
+    id: string
+  ): ServiceResult<PosStoreData> {
+    const existing = data.sales.find((s) => s.id === id);
+    if (!existing) {
+      return { ok: false, error: 'Sale record not found.' };
+    }
+    return {
+      ok: true,
+      data: {
+        ...data,
+        sales: data.sales.filter((s) => s.id !== id),
+      },
+    };
+  },
 };

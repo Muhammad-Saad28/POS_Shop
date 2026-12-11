@@ -163,6 +163,7 @@ interface PosContextValue {
     paymentMethod?: PaymentMethod,
     idempotencyKey?: string
   ) => ServiceResult<Sale>;
+  deleteSale: (id: string) => ServiceResult<void>;
   getCategoryName: (categoryId: string) => string;
 }
 
@@ -430,6 +431,17 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
     [currentUser, store, commitStore]
   );
 
+  const deleteSale = useCallback(
+    (id: string): ServiceResult<void> => {
+      const res = posService.deleteSale(store, id);
+      if (!res.ok || !res.data) return { ok: false, error: res.error };
+      commitStore(res.data);
+      syncApi(`/api/sales/${id}`, 'DELETE');
+      return { ok: true };
+    },
+    [store, commitStore]
+  );
+
   const categoryNameMap = useMemo(
     () => new Map(store.categories.map((c) => [c.id, c.name])),
     [store.categories]
@@ -462,6 +474,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       toggleWorkerStatus,
       addStockBatch,
       completeSale,
+      deleteSale,
       getCategoryName,
     }),
     [
@@ -485,6 +498,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       toggleWorkerStatus,
       addStockBatch,
       completeSale,
+      deleteSale,
       getCategoryName,
     ]
   );

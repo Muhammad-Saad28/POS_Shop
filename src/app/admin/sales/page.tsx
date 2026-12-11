@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Eye, ReceiptText, Search, X } from 'lucide-react';
+import { Eye, ReceiptText, Search, Trash2, X } from 'lucide-react';
 import { RouteGuard } from '@/components/auth/RouteGuard';
 import { SaleDetailsModal } from '@/components/sales/SaleDetailsModal';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Modal } from '@/components/ui/Modal';
 import { SaleOriginBadge } from '@/components/ui/StatusBadge';
 import { usePos } from '@/context/PosContext';
 import { formatCurrency, formatDateTime } from '@/lib/format';
@@ -12,7 +13,7 @@ import { filterSalesByDateRange } from '@/services/analytics';
 import { Sale } from '@/types/pos';
 
 export default function AdminSalesPage() {
-  const { store } = usePos();
+  const { store, deleteSale } = usePos();
 
   const [search, setSearch] = useState('');
   const [workerFilter, setWorkerFilter] = useState('all');
@@ -20,6 +21,7 @@ export default function AdminSalesPage() {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [selectedSale, setSelectedSale] = useState<Sale | null>(null);
+  const [saleToDelete, setSaleToDelete] = useState<Sale | null>(null);
 
   const staffMembers = useMemo(
     () => store.users,
@@ -208,14 +210,24 @@ export default function AdminSalesPage() {
                       {formatCurrency(sale.totalAmount)}
                     </td>
                     <td className="px-5 py-3.5 text-right whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedSale(sale)}
-                        className="glass-btn-surface inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#08777D] cursor-pointer"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>View</span>
-                      </button>
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSale(sale)}
+                          className="glass-btn-surface inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#08777D] cursor-pointer"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>View</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSaleToDelete(sale)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#DC2626] bg-red-50 hover:bg-red-100 border border-red-200 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Delete</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -229,6 +241,50 @@ export default function AdminSalesPage() {
         sale={selectedSale}
         onClose={() => setSelectedSale(null)}
       />
+
+      <Modal
+        open={Boolean(saleToDelete)}
+        onClose={() => setSaleToDelete(null)}
+        title="Delete Sale Record"
+        subtitle="Are you sure you want to permanently delete this sale?"
+        maxWidthClass="max-w-md"
+      >
+        {saleToDelete && (
+          <div className="space-y-4">
+            <div className="rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-[#172337]">
+              <p className="font-semibold">
+                Sale <span className="font-mono">{saleToDelete.id}</span>
+              </p>
+              <p className="text-xs text-[#64748B] mt-1">
+                {saleToDelete.totalItems} item(s) • Total:{' '}
+                <span className="font-semibold text-[#172337]">
+                  {formatCurrency(saleToDelete.totalAmount)}
+                </span>{' '}
+                • By {saleToDelete.workerName}
+              </p>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setSaleToDelete(null)}
+                className="glass-btn-surface px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  deleteSale(saleToDelete.id);
+                  setSaleToDelete(null);
+                }}
+                className="glass-btn-danger px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+              >
+                Yes, Delete Sale
+              </button>
+            </div>
+          </div>
+        )}
+      </Modal>
     </div>
     </RouteGuard>
   );
