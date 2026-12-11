@@ -22,6 +22,8 @@ export default function AdminSalesPage() {
   const [endDate, setEndDate] = useState('');
   const [selectedSale, setSelectedSale] = useState<Sale | null>(null);
   const [saleToDelete, setSaleToDelete] = useState<Sale | null>(null);
+  const [deleteCode, setDeleteCode] = useState('');
+  const [deleteCodeError, setDeleteCodeError] = useState<string | null>(null);
 
   const staffMembers = useMemo(
     () => store.users,
@@ -221,7 +223,11 @@ export default function AdminSalesPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => setSaleToDelete(sale)}
+                          onClick={() => {
+                            setDeleteCode('');
+                            setDeleteCodeError(null);
+                            setSaleToDelete(sale);
+                          }}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#DC2626] bg-red-50 hover:bg-red-100 border border-red-200 transition-colors cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -263,6 +269,26 @@ export default function AdminSalesPage() {
                 • By {saleToDelete.workerName}
               </p>
             </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#172337] mb-1">
+                Enter Deletion Code
+              </label>
+              <input
+                type="password"
+                value={deleteCode}
+                onChange={(e) => {
+                  setDeleteCode(e.target.value);
+                  setDeleteCodeError(null);
+                }}
+                placeholder="Enter code to confirm"
+                className="w-full glass-input rounded-xl px-3.5 py-2 text-sm"
+              />
+              {deleteCodeError && (
+                <p className="text-xs font-medium text-[#DC2626] mt-1">
+                  {deleteCodeError}
+                </p>
+              )}
+            </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
@@ -274,6 +300,10 @@ export default function AdminSalesPage() {
               <button
                 type="button"
                 onClick={() => {
+                  if (deleteCode.trim() !== '1122') {
+                    setDeleteCodeError('Invalid deletion code.');
+                    return;
+                  }
                   deleteSale(saleToDelete.id);
                   setSaleToDelete(null);
                 }}
