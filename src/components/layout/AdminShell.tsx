@@ -197,23 +197,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {navLinks}
-
-        <div className="p-3.5 border-t border-white/10 space-y-2.5 bg-black/15">
-          <div className="rounded-xl bg-white/8 border border-white/10 px-3 py-2.5 flex items-center justify-between text-xs">
-            <span className="text-blue-100/80">Active SKUs</span>
-            <span className="font-bold text-white">
-              {store.products.length} items
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setResetModalOpen(true)}
-            className="w-full glass-btn-light flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-amber-200 cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-            <span>Reset Demo Data</span>
-          </button>
-        </div>
       </aside>
 
       {/* Mobile Drawer */}

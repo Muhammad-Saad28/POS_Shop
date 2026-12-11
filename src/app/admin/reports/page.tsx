@@ -88,6 +88,46 @@ export default function ReportsPage() {
   const [dashError, setDashError] = useState<string | null>(null);
   const [verifying, setVerifying] = useState(false);
 
+  const profitTotals = useMemo(() => {
+    const now = new Date(nowTimestamp);
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const sevenDaysAgo = startOfToday - 6 * 24 * 60 * 60 * 1000;
+    const thirtyDaysAgo = startOfToday - 29 * 24 * 60 * 60 * 1000;
+
+    let dailyProfit = 0;
+    let weeklyProfit = 0;
+    let monthlyProfit = 0;
+    let cashProfit = 0;
+    let onlineProfit = 0;
+
+    const getSaleProfit = (s: (typeof store.sales)[number]) =>
+      s.grossProfit ??
+      s.totalAmount - s.items.reduce((acc, i) => acc + i.purchasePrice * i.quantity, 0);
+
+    for (const s of store.sales) {
+      const t = new Date(s.createdAt).getTime();
+      const p = getSaleProfit(s);
+      if (t >= startOfToday) dailyProfit += p;
+      if (t >= sevenDaysAgo) weeklyProfit += p;
+      if (t >= thirtyDaysAgo) monthlyProfit += p;
+    }
+
+    for (const s of filteredSales) {
+      const p = getSaleProfit(s);
+      if (s.paymentMethod === 'online') onlineProfit += p;
+      else cashProfit += p;
+    }
+
+    return {
+      dailyProfit: Number(dailyProfit.toFixed(2)),
+      weeklyProfit: Number(weeklyProfit.toFixed(2)),
+      monthlyProfit: Number(monthlyProfit.toFixed(2)),
+      cashProfit: Number(cashProfit.toFixed(2)),
+      onlineProfit: Number(onlineProfit.toFixed(2)),
+      totalFilteredProfit: Number((cashProfit + onlineProfit).toFixed(2)),
+    };
+  }, [store.sales, filteredSales, nowTimestamp]);
+
   const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     setDashError(null);
@@ -193,6 +233,42 @@ export default function ReportsPage() {
           value={filteredSales.length}
           subtitle={`Revenue: ${formatCurrency(filteredRevenue)}`}
           icon={ReceiptText}
+          tone="slate"
+          privacyToggle
+        />
+      </div>
+
+      {/* Period Gross Profit & Cash/Online Profit KPIs */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <StatCard
+          title="Daily Gross Profit"
+          value={formatCurrency(profitTotals.dailyProfit)}
+          subtitle="Today's profit after COGS"
+          icon={TrendingUp}
+          tone="success"
+          privacyToggle
+        />
+        <StatCard
+          title="Weekly Gross Profit"
+          value={formatCurrency(profitTotals.weeklyProfit)}
+          subtitle="Last 7 days profit"
+          icon={TrendingUp}
+          tone="navy"
+          privacyToggle
+        />
+        <StatCard
+          title="Monthly Gross Profit"
+          value={formatCurrency(profitTotals.monthlyProfit)}
+          subtitle="Last 30 days profit"
+          icon={Calendar}
+          tone="navy"
+          privacyToggle
+        />
+        <StatCard
+          title="Cash & Online Profit"
+          value={formatCurrency(profitTotals.totalFilteredProfit)}
+          subtitle={`Cash: ${formatCurrency(profitTotals.cashProfit)} • Online: ${formatCurrency(profitTotals.onlineProfit)}`}
+          icon={DollarSign}
           tone="slate"
           privacyToggle
         />
