@@ -95,10 +95,26 @@ export default function ReportsPage() {
     const thirtyDaysAgo = startOfToday - 29 * 24 * 60 * 60 * 1000;
 
     let dailyProfit = 0;
+    let dailyCashProfit = 0;
+    let dailyOnlineProfit = 0;
     let weeklyProfit = 0;
+    let weeklyCashProfit = 0;
+    let weeklyOnlineProfit = 0;
     let monthlyProfit = 0;
+    let monthlyCashProfit = 0;
+    let monthlyOnlineProfit = 0;
+
+    let dailyCashRev = 0;
+    let dailyOnlineRev = 0;
+    let weeklyCashRev = 0;
+    let weeklyOnlineRev = 0;
+    let monthlyCashRev = 0;
+    let monthlyOnlineRev = 0;
+
     let cashProfit = 0;
     let onlineProfit = 0;
+    let filteredCashCount = 0;
+    let filteredOnlineCount = 0;
 
     const getSaleProfit = (s: (typeof store.sales)[number]) =>
       s.grossProfit ??
@@ -107,21 +123,68 @@ export default function ReportsPage() {
     for (const s of store.sales) {
       const t = new Date(s.createdAt).getTime();
       const p = getSaleProfit(s);
-      if (t >= startOfToday) dailyProfit += p;
-      if (t >= sevenDaysAgo) weeklyProfit += p;
-      if (t >= thirtyDaysAgo) monthlyProfit += p;
+      const isOnline = s.paymentMethod === 'online';
+      if (t >= startOfToday) {
+        dailyProfit += p;
+        if (isOnline) {
+          dailyOnlineProfit += p;
+          dailyOnlineRev += s.totalAmount;
+        } else {
+          dailyCashProfit += p;
+          dailyCashRev += s.totalAmount;
+        }
+      }
+      if (t >= sevenDaysAgo) {
+        weeklyProfit += p;
+        if (isOnline) {
+          weeklyOnlineProfit += p;
+          weeklyOnlineRev += s.totalAmount;
+        } else {
+          weeklyCashProfit += p;
+          weeklyCashRev += s.totalAmount;
+        }
+      }
+      if (t >= thirtyDaysAgo) {
+        monthlyProfit += p;
+        if (isOnline) {
+          monthlyOnlineProfit += p;
+          monthlyOnlineRev += s.totalAmount;
+        } else {
+          monthlyCashProfit += p;
+          monthlyCashRev += s.totalAmount;
+        }
+      }
     }
 
     for (const s of filteredSales) {
       const p = getSaleProfit(s);
-      if (s.paymentMethod === 'online') onlineProfit += p;
-      else cashProfit += p;
+      if (s.paymentMethod === 'online') {
+        onlineProfit += p;
+        filteredOnlineCount += 1;
+      } else {
+        cashProfit += p;
+        filteredCashCount += 1;
+      }
     }
 
     return {
       dailyProfit: Number(dailyProfit.toFixed(2)),
+      dailyCashProfit: Number(dailyCashProfit.toFixed(2)),
+      dailyOnlineProfit: Number(dailyOnlineProfit.toFixed(2)),
       weeklyProfit: Number(weeklyProfit.toFixed(2)),
+      weeklyCashProfit: Number(weeklyCashProfit.toFixed(2)),
+      weeklyOnlineProfit: Number(weeklyOnlineProfit.toFixed(2)),
       monthlyProfit: Number(monthlyProfit.toFixed(2)),
+      monthlyCashProfit: Number(monthlyCashProfit.toFixed(2)),
+      monthlyOnlineProfit: Number(monthlyOnlineProfit.toFixed(2)),
+      dailyCashRev: Number(dailyCashRev.toFixed(2)),
+      dailyOnlineRev: Number(dailyOnlineRev.toFixed(2)),
+      weeklyCashRev: Number(weeklyCashRev.toFixed(2)),
+      weeklyOnlineRev: Number(weeklyOnlineRev.toFixed(2)),
+      monthlyCashRev: Number(monthlyCashRev.toFixed(2)),
+      monthlyOnlineRev: Number(monthlyOnlineRev.toFixed(2)),
+      filteredCashCount,
+      filteredOnlineCount,
       cashProfit: Number(cashProfit.toFixed(2)),
       onlineProfit: Number(onlineProfit.toFixed(2)),
       totalFilteredProfit: Number((cashProfit + onlineProfit).toFixed(2)),
@@ -207,7 +270,7 @@ export default function ReportsPage() {
         <StatCard
           title="Daily Revenue"
           value={formatCurrency(periodTotals.dailyRevenue)}
-          subtitle="Today's completed sales"
+          subtitle={`Cash: ${formatCurrency(profitTotals.dailyCashRev)} • Online: ${formatCurrency(profitTotals.dailyOnlineRev)}`}
           icon={DollarSign}
           tone="success"
           privacyToggle
@@ -215,7 +278,7 @@ export default function ReportsPage() {
         <StatCard
           title="Weekly Revenue"
           value={formatCurrency(periodTotals.weeklyRevenue)}
-          subtitle="Last 7 days"
+          subtitle={`Cash: ${formatCurrency(profitTotals.weeklyCashRev)} • Online: ${formatCurrency(profitTotals.weeklyOnlineRev)}`}
           icon={TrendingUp}
           tone="navy"
           privacyToggle
@@ -223,7 +286,7 @@ export default function ReportsPage() {
         <StatCard
           title="Monthly Revenue"
           value={formatCurrency(periodTotals.monthlyRevenue)}
-          subtitle="Last 30 days"
+          subtitle={`Cash: ${formatCurrency(profitTotals.monthlyCashRev)} • Online: ${formatCurrency(profitTotals.monthlyOnlineRev)}`}
           icon={Calendar}
           tone="navy"
           privacyToggle
@@ -231,7 +294,7 @@ export default function ReportsPage() {
         <StatCard
           title="Total Sales (Filtered)"
           value={filteredSales.length}
-          subtitle={`Revenue: ${formatCurrency(filteredRevenue)}`}
+          subtitle={`Cash: ${profitTotals.filteredCashCount} • Online: ${profitTotals.filteredOnlineCount}`}
           icon={ReceiptText}
           tone="slate"
           privacyToggle
@@ -243,7 +306,7 @@ export default function ReportsPage() {
         <StatCard
           title="Daily Gross Profit"
           value={formatCurrency(profitTotals.dailyProfit)}
-          subtitle="Today's profit after COGS"
+          subtitle={`Cash: ${formatCurrency(profitTotals.dailyCashProfit)} • Online: ${formatCurrency(profitTotals.dailyOnlineProfit)}`}
           icon={TrendingUp}
           tone="success"
           privacyToggle
@@ -251,7 +314,7 @@ export default function ReportsPage() {
         <StatCard
           title="Weekly Gross Profit"
           value={formatCurrency(profitTotals.weeklyProfit)}
-          subtitle="Last 7 days profit"
+          subtitle={`Cash: ${formatCurrency(profitTotals.weeklyCashProfit)} • Online: ${formatCurrency(profitTotals.weeklyOnlineProfit)}`}
           icon={TrendingUp}
           tone="navy"
           privacyToggle
@@ -259,7 +322,7 @@ export default function ReportsPage() {
         <StatCard
           title="Monthly Gross Profit"
           value={formatCurrency(profitTotals.monthlyProfit)}
-          subtitle="Last 30 days profit"
+          subtitle={`Cash: ${formatCurrency(profitTotals.monthlyCashProfit)} • Online: ${formatCurrency(profitTotals.monthlyOnlineProfit)}`}
           icon={Calendar}
           tone="navy"
           privacyToggle
