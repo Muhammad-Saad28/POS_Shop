@@ -156,6 +156,22 @@ export default function InventoryPage() {
     );
   };
 
+  const totalStockSummary = useMemo(() => {
+    let totalUnits = 0;
+    let totalPurchaseValue = 0;
+    let totalSellingValue = 0;
+    for (const p of store.products) {
+      totalUnits += p.stockQuantity;
+      totalPurchaseValue += p.stockQuantity * p.purchasePrice;
+      totalSellingValue += p.stockQuantity * p.sellingPrice;
+    }
+    return {
+      totalUnits,
+      totalPurchaseValue: Number(totalPurchaseValue.toFixed(2)),
+      totalSellingValue: Number(totalSellingValue.toFixed(2)),
+    };
+  }, [store.products]);
+
   const handleConfirmDelete = () => {
     if (!productToDelete) return;
     const res = deleteProduct(productToDelete.id);
@@ -195,6 +211,43 @@ export default function InventoryPage() {
           <span>{toast}</span>
         </div>
       )}
+
+      {/* Stock Valuation Summary */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="glass-card rounded-2xl p-4 border-t-4 border-t-[#009A9F]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+            Total Stock Value (Cost)
+          </p>
+          <p className="mt-1.5 text-xl font-bold text-[#172337]">
+            {formatCurrency(totalStockSummary.totalPurchaseValue)}
+          </p>
+          <p className="text-xs text-[#64748B] mt-0.5">
+            Sum of stock qty × unit purchase price
+          </p>
+        </div>
+        <div className="glass-card rounded-2xl p-4 border-t-4 border-t-[#16A34A]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+            Total Retail Value (Selling)
+          </p>
+          <p className="mt-1.5 text-xl font-bold text-[#172337]">
+            {formatCurrency(totalStockSummary.totalSellingValue)}
+          </p>
+          <p className="text-xs text-[#64748B] mt-0.5">
+            Sum of stock qty × unit selling price
+          </p>
+        </div>
+        <div className="glass-card rounded-2xl p-4 border-t-4 border-t-[#08777D]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+            Total Units in Stock
+          </p>
+          <p className="mt-1.5 text-xl font-bold text-[#172337]">
+            {totalStockSummary.totalUnits.toLocaleString('en-PK')} units
+          </p>
+          <p className="text-xs text-[#64748B] mt-0.5">
+            Across {store.products.length} product(s)
+          </p>
+        </div>
+      </div>
 
       {/* Search & Filters */}
       <div className="glass-card rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
