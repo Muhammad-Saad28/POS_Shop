@@ -66,7 +66,7 @@ export default function LoginPage() {
             </div>
             <div>
               <h1 className="text-xl font-bold tracking-tight text-[#07090F]">
-                ShopPOS
+                Bilal Traders
               </h1>
               <p className="text-xs font-medium text-slate-800">
                 Pampers &amp; Baby Care Retail POS • Pakistan

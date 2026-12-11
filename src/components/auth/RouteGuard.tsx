@@ -36,7 +36,7 @@ export function RouteGuard({ allowedRole, children }: RouteGuardProps) {
             <Store className="h-5 w-5" />
           </div>
           <div>
-            <p className="font-semibold text-[#07090F]">ShopPOS</p>
+            <p className="font-semibold text-[#07090F]">Bilal Traders</p>
             <p className="text-xs text-slate-800">Verifying access...</p>
           </div>
         </div>

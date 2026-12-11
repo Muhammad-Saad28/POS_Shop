@@ -63,7 +63,7 @@ export function WorkerShell({ children }: { children: React.ReactNode }) {
               </div>
               <div className="hidden sm:block">
                 <span className="text-base font-bold text-white block leading-tight">
-                  ShopPOS
+                  Bilal Traders
                 </span>
                 <p className="text-[11px] font-medium text-[#929EAF]">
                   Worker Counter • PKR

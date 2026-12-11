@@ -27,7 +27,7 @@ export function RevenueChart({ data, height = 280 }: RevenueChartProps) {
           margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
         >
           <defs>
-            <linearGradient id="shopposRevenueGrad" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="Bilal TradersRevenueGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#009A9F" stopOpacity={0.28} />
               <stop offset="95%" stopColor="#009A9F" stopOpacity={0.02} />
             </linearGradient>
@@ -72,7 +72,7 @@ export function RevenueChart({ data, height = 280 }: RevenueChartProps) {
             dataKey="revenue"
             stroke="#009A9F"
             strokeWidth={2.5}
-            fill="url(#shopposRevenueGrad)"
+            fill="url(#Bilal TradersRevenueGrad)"
             activeDot={{ r: 5, fill: '#009A9F', stroke: '#FFFFFF', strokeWidth: 2 }}
           />
         </AreaChart>

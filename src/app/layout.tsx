@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ShopPOS — Point of Sale & Inventory Management",
+  title: "Bilal Traders — Point of Sale & Inventory Management",
   description:
     "Modern, lightweight retail Point of Sale and Inventory Management System",
 };

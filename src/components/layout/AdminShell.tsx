@@ -188,7 +188,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="min-w-0">
             <span className="text-base font-bold tracking-tight text-white block leading-tight">
-              ShopPOS
+              Bilal Traders
             </span>
             <p className="text-[11px] font-medium text-blue-200/75 truncate">
               Pampers &amp; Baby Care • PK
@@ -236,7 +236,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </div>
                 <div>
                   <span className="font-bold text-white block leading-tight">
-                    ShopPOS
+                    Bilal Traders
                   </span>
                   <span className="text-[10px] text-blue-200/75">
                     Admin Panel
@@ -343,7 +343,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-2.5">
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
               <span>
-                Stored browser data was missing or invalid, so ShopPOS restored the
+                Stored browser data was missing or invalid, so Bilal Traders restored the
                 default demo store cleanly.
               </span>
             </div>

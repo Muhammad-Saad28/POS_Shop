@@ -1,7 +1,7 @@
 import { Category, PosStoreData, Product, Sale, Session, User } from '@/types/pos';
 
-const STORE_KEY = 'shoppos_pk_store_v4';
-const SESSION_KEY = 'shoppos_pk_session_v2';
+const STORE_KEY = 'Bilal Traders_pk_store_v4';
+const SESSION_KEY = 'Bilal Traders_pk_session_v2';
 
 function createEmptyStore(): PosStoreData {
   return {

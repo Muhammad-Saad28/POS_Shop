@@ -27,7 +27,7 @@ export default function HomePage() {
           <Store className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-lg font-bold text-slate-900">ShopPOS</h1>
+          <h1 className="text-lg font-bold text-slate-900">Bilal Traders</h1>
           <p className="text-xs text-slate-800">Loading workspace...</p>
         </div>
       </div>
