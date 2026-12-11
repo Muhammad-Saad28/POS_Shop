@@ -93,6 +93,7 @@ export default function ReportsPage() {
           subtitle="Today's completed sales"
           icon={DollarSign}
           tone="success"
+          privacyToggle
         />
         <StatCard
           title="Weekly Revenue"
@@ -100,6 +101,7 @@ export default function ReportsPage() {
           subtitle="Last 7 days"
           icon={TrendingUp}
           tone="navy"
+          privacyToggle
         />
         <StatCard
           title="Monthly Revenue"
@@ -107,6 +109,7 @@ export default function ReportsPage() {
           subtitle="Last 30 days"
           icon={Calendar}
           tone="navy"
+          privacyToggle
         />
         <StatCard
           title="Total Sales (Filtered)"
@@ -114,6 +117,7 @@ export default function ReportsPage() {
           subtitle={`Revenue: ${formatCurrency(filteredRevenue)}`}
           icon={ReceiptText}
           tone="slate"
+          privacyToggle
         />
       </div>
 

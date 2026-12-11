@@ -323,6 +323,7 @@ export default function AdminDashboardPage() {
           subtitle={`${metrics.todaySalesCount} sale(s) recorded today`}
           icon={TrendingUp}
           tone="success"
+          privacyToggle
         />
         <StatCard
           title="Today's Sales"
@@ -330,6 +331,7 @@ export default function AdminDashboardPage() {
           subtitle={`Avg order: ${formatCurrency(salesOverview.avgOrder)}`}
           icon={ShoppingBag}
           tone="navy"
+          privacyToggle
         />
         <StatCard
           title="Low Stock Products"
