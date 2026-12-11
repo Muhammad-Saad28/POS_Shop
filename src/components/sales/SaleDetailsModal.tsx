@@ -36,15 +36,34 @@ export function SaleDetailsModal({ sale, onClose }: SaleDetailsModalProps) {
               </p>
             </div>
             <div>
-              <p className="text-xs text-slate-800">Record Type</p>
-              <div className="mt-1">
-                <SaleOriginBadge isDemo={sale.isDemo} />
-              </div>
+              <p className="text-xs text-slate-800">Payment Method</p>
+              <p className="text-sm font-semibold text-[#07090F] mt-0.5 uppercase">
+                {sale.paymentMethod ?? 'cash'}
+              </p>
             </div>
             <div>
               <p className="text-xs text-slate-800">Total Amount</p>
               <p className="text-sm font-bold text-[#08777D] mt-0.5">
                 {formatCurrency(sale.totalAmount)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-800">Cost of Goods Sold</p>
+              <p className="text-sm font-semibold text-[#07090F] mt-0.5">
+                {formatCurrency(
+                  sale.totalCost ??
+                    sale.items.reduce((a, i) => a + i.purchasePrice * i.quantity, 0)
+                )}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-800">Gross Profit</p>
+              <p className="text-sm font-bold text-[#16A34A] mt-0.5">
+                {formatCurrency(
+                  sale.grossProfit ??
+                    sale.totalAmount -
+                      sale.items.reduce((a, i) => a + i.purchasePrice * i.quantity, 0)
+                )}
               </p>
             </div>
           </div>

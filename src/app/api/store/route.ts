@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseConfig, supabaseFetch } from '@/lib/supabaseRest';
-import { Category, Product, Sale, SaleItem, User } from '@/types/pos';
+import { Category, Product, Sale, SaleItem, StockBatch, StockMovement, User } from '@/types/pos';
 
 interface UserRow {
   id: string;
@@ -42,7 +42,10 @@ interface SaleRow {
   id: string;
   worker_id: string;
   worker_name: string;
+  payment_method?: 'cash' | 'online';
   total_amount: number | string;
+  total_cost?: number | string;
+  gross_profit?: number | string;
   total_items: number;
   created_at: string;
   is_demo: boolean;
@@ -55,10 +58,34 @@ interface SaleItemRow {
   product_sku: string | null;
   category_id: string | null;
   category_name: string | null;
+  default_unit_price?: number | string;
   unit_price: number | string;
   purchase_price: number | string;
   quantity: number;
   subtotal: number | string;
+  profit?: number | string;
+}
+
+interface StockBatchRow {
+  id: string;
+  product_id: string;
+  quantity_added: number;
+  remaining_quantity: number;
+  unit_purchase_cost: number | string;
+  date_added: string;
+  note: string | null;
+}
+
+interface StockMovementRow {
+  id: string;
+  product_id: string;
+  movement_type: StockMovement['movementType'];
+  quantity_change: number;
+  unit_cost: number | string | null;
+  selling_price: number | string | null;
+  reference_id: string | null;
+  note: string | null;
+  created_at: string;
 }
 
 export async function GET() {
@@ -69,13 +96,15 @@ export async function GET() {
     );
   }
 
-  const [usersRes, categoriesRes, productsRes, salesRes, saleItemsRes] =
+  const [usersRes, categoriesRes, productsRes, salesRes, saleItemsRes, batchesRes, movementsRes] =
     await Promise.all([
       supabaseFetch<UserRow[]>('users?select=*&order=created_at.asc'),
       supabaseFetch<CategoryRow[]>('categories?select=*&order=name.asc'),
       supabaseFetch<ProductRow[]>('products?select=*&order=name.asc'),
       supabaseFetch<SaleRow[]>('sales?select=*&order=created_at.desc'),
       supabaseFetch<SaleItemRow[]>('sale_items?select=*&order=id.asc'),
+      supabaseFetch<StockBatchRow[]>('stock_batches?select=*&order=date_added.asc'),
+      supabaseFetch<StockMovementRow[]>('stock_movements?select=*&order=created_at.desc&limit=200'),
     ]);
 
   if (!usersRes.ok || !categoriesRes.ok || !productsRes.ok || !salesRes.ok || !saleItemsRes.ok) {
@@ -103,10 +132,12 @@ export async function GET() {
       productSku: row.product_sku ?? undefined,
       categoryId: row.category_id ?? undefined,
       categoryName: row.category_name ?? undefined,
+      defaultUnitPrice: row.default_unit_price != null ? Number(row.default_unit_price) : Number(row.unit_price),
       unitPrice: Number(row.unit_price),
       purchasePrice: Number(row.purchase_price),
       quantity: Number(row.quantity),
       subtotal: Number(row.subtotal),
+      profit: row.profit != null ? Number(row.profit) : undefined,
     });
     itemsBySale.set(row.sale_id, list);
   }
@@ -151,21 +182,48 @@ export async function GET() {
     id: r.id,
     workerId: r.worker_id,
     workerName: r.worker_name,
+    paymentMethod: r.payment_method ?? 'cash',
     items: itemsBySale.get(r.id) ?? [],
     totalAmount: Number(r.total_amount),
+    totalCost: r.total_cost != null ? Number(r.total_cost) : undefined,
+    grossProfit: r.gross_profit != null ? Number(r.gross_profit) : undefined,
     totalItems: Number(r.total_items),
     createdAt: new Date(r.created_at).toISOString(),
     isDemo: Boolean(r.is_demo),
   }));
 
+  const stockBatches: StockBatch[] = (batchesRes.ok ? batchesRes.data ?? [] : []).map((b) => ({
+    id: b.id,
+    productId: b.product_id,
+    quantityAdded: Number(b.quantity_added),
+    remainingQuantity: Number(b.remaining_quantity),
+    unitPurchaseCost: Number(b.unit_purchase_cost),
+    dateAdded: new Date(b.date_added).toISOString(),
+    note: b.note ?? undefined,
+  }));
+
+  const stockMovements: StockMovement[] = (movementsRes.ok ? movementsRes.data ?? [] : []).map((m) => ({
+    id: m.id,
+    productId: m.product_id,
+    movementType: m.movement_type,
+    quantityChange: Number(m.quantity_change),
+    unitCost: m.unit_cost != null ? Number(m.unit_cost) : undefined,
+    sellingPrice: m.selling_price != null ? Number(m.selling_price) : undefined,
+    referenceId: m.reference_id ?? undefined,
+    note: m.note ?? undefined,
+    createdAt: new Date(m.created_at).toISOString(),
+  }));
+
   return NextResponse.json({
     ok: true,
     data: {
-      version: 1,
+      version: 2,
       users,
       categories,
       products,
       sales,
+      stockBatches,
+      stockMovements,
     },
   });
 }

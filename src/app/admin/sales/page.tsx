@@ -16,6 +16,7 @@ export default function AdminSalesPage() {
 
   const [search, setSearch] = useState('');
   const [workerFilter, setWorkerFilter] = useState('all');
+  const [paymentFilter, setPaymentFilter] = useState<'all' | 'cash' | 'online'>('all');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [selectedSale, setSelectedSale] = useState<Sale | null>(null);
@@ -39,6 +40,9 @@ export default function AdminSalesPage() {
         if (workerFilter !== 'all' && sale.workerId !== workerFilter) {
           return false;
         }
+        if (paymentFilter !== 'all' && (sale.paymentMethod ?? 'cash') !== paymentFilter) {
+          return false;
+        }
         if (query) {
           const matchId = sale.id.toLowerCase().includes(query);
           const matchWorker = sale.workerName.toLowerCase().includes(query);
@@ -53,7 +57,7 @@ export default function AdminSalesPage() {
         (a, b) =>
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       );
-  }, [store.sales, startDate, endDate, workerFilter, search]);
+  }, [store.sales, startDate, endDate, workerFilter, paymentFilter, search]);
 
   const filteredTotal = useMemo(
     () =>
@@ -62,12 +66,13 @@ export default function AdminSalesPage() {
   );
 
   const hasFilters = Boolean(
-    search || workerFilter !== 'all' || startDate || endDate
+    search || workerFilter !== 'all' || paymentFilter !== 'all' || startDate || endDate
   );
 
   const clearFilters = () => {
     setSearch('');
     setWorkerFilter('all');
+    setPaymentFilter('all');
     setStartDate('');
     setEndDate('');
   };

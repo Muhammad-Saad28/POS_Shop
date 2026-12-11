@@ -14,11 +14,13 @@ import {
   CartItem,
   Category,
   CategoryInput,
+  PaymentMethod,
   PosStoreData,
   Product,
   ProductInput,
   Sale,
   ServiceResult,
+  StockBatch,
   User,
   WorkerInput,
 } from '@/types/pos';
@@ -150,8 +152,15 @@ interface PosContextValue {
   createWorker: (input: WorkerInput) => ServiceResult<User>;
   updateWorker: (id: string, input: WorkerInput) => ServiceResult<User>;
   toggleWorkerStatus: (id: string) => ServiceResult<User>;
+  addStockBatch: (
+    productId: string,
+    quantityAdded: number,
+    unitPurchaseCost: number,
+    note?: string
+  ) => ServiceResult<StockBatch>;
   completeSale: (
     items: CartItem[],
+    paymentMethod?: PaymentMethod,
     idempotencyKey?: string
   ) => ServiceResult<Sale>;
   getCategoryName: (categoryId: string) => string;
@@ -363,16 +372,49 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
     [store, commitStore]
   );
 
+  const addStockBatch = useCallback(
+    (
+      productId: string,
+      quantityAdded: number,
+      unitPurchaseCost: number,
+      note?: string
+    ): ServiceResult<StockBatch> => {
+      const res = posService.addStockBatch(
+        store,
+        productId,
+        quantityAdded,
+        unitPurchaseCost,
+        note
+      );
+      if (!res.ok || !res.data) return { ok: false, error: res.error };
+      commitStore(res.data.store);
+      syncApi('/api/inventory/batches', 'POST', {
+        batch: res.data.batch,
+        movement: res.data.movement,
+        newStockQuantity: res.data.newStockQuantity,
+        newPurchasePrice: res.data.newPurchasePrice,
+      });
+      return { ok: true, data: res.data.batch };
+    },
+    [store, commitStore]
+  );
+
   const completeSale = useCallback(
-    (items: CartItem[], idempotencyKey?: string): ServiceResult<Sale> => {
+    (
+      items: CartItem[],
+      paymentMethod: PaymentMethod = 'cash',
+      idempotencyKey?: string
+    ): ServiceResult<Sale> => {
       if (!currentUser) {
         return { ok: false, error: 'You must be logged in to complete a sale.' };
       }
       const latest = storageService.loadStore().data;
+      const activeStore = latest.products.length > 0 ? latest : store;
       const res = posService.completeSale(
-        latest,
+        activeStore,
         currentUser.id,
         items,
+        paymentMethod,
         idempotencyKey
       );
       if (!res.ok || !res.data) return { ok: false, error: res.error };
@@ -380,7 +422,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       syncApi('/api/sales', 'POST', res.data.sale);
       return { ok: true, data: res.data.sale };
     },
-    [currentUser, commitStore]
+    [currentUser, store, commitStore]
   );
 
   const categoryNameMap = useMemo(
@@ -413,6 +455,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       createWorker,
       updateWorker,
       toggleWorkerStatus,
+      addStockBatch,
       completeSale,
       getCategoryName,
     }),
@@ -435,6 +478,7 @@ export function PosProvider({ children }: { children: React.ReactNode }) {
       createWorker,
       updateWorker,
       toggleWorkerStatus,
+      addStockBatch,
       completeSale,
       getCategoryName,
     ]

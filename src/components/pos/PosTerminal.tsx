@@ -15,7 +15,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
 import { usePos } from '@/context/PosContext';
 import { formatCurrency, generateId } from '@/lib/format';
-import { CartItem, Product, Sale } from '@/types/pos';
+import { CartItem, PaymentMethod, Product, Sale } from '@/types/pos';
 
 export function PosTerminal() {
   const { store, getCategoryName, completeSale } = usePos();
@@ -23,6 +23,7 @@ export function PosTerminal() {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cash');
 
   const [reviewOpen, setReviewOpen] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -62,16 +63,18 @@ export function PosTerminal() {
       .map((item) => {
         const product = productMap.get(item.productId);
         if (!product) return null;
-        const subtotal = Number((product.sellingPrice * item.quantity).toFixed(2));
+        const unitPrice = item.customUnitPrice ?? product.sellingPrice;
+        const subtotal = Number((unitPrice * item.quantity).toFixed(2));
+        const isBelowCost = unitPrice < product.purchasePrice;
         return {
           product,
           quantity: item.quantity,
+          unitPrice,
+          isBelowCost,
           subtotal,
         };
       })
-      .filter((entry): entry is { product: Product; quantity: number; subtotal: number } =>
-        Boolean(entry)
-      );
+      .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
   }, [cart, productMap]);
 
   const cartTotal = useMemo(
@@ -164,7 +167,9 @@ export function PosTerminal() {
       enrichedCart.map((c) => ({
         productId: c.product.id,
         quantity: c.quantity,
+        customUnitPrice: c.unitPrice,
       })),
+      paymentMethod,
       checkoutKeyRef.current
     );
 
@@ -412,15 +417,15 @@ export function PosTerminal() {
           ) : (
             <>
               <div className="divide-y divide-white/10 max-h-[420px] overflow-y-auto px-5">
-                {enrichedCart.map(({ product, quantity, subtotal }) => (
+                {enrichedCart.map(({ product, quantity, unitPrice, isBelowCost, subtotal }) => (
                   <div key={product.id} className="py-3.5 space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-white truncate">
                           {product.name}
                         </p>
-                        <p className="text-xs text-[#929EAF]">
-                          {formatCurrency(product.sellingPrice)} each
+                        <p className="text-[11px] text-[#929EAF]">
+                          Default: {formatCurrency(product.sellingPrice)}
                         </p>
                       </div>
                       <button
@@ -431,6 +436,35 @@ export function PosTerminal() {
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="text-[11px] text-white/80 flex items-center gap-1.5">
+                        <span>Price (Rs.):</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={unitPrice}
+                          onChange={(e) => {
+                            const val = parseFloat(e.target.value);
+                            if (Number.isNaN(val) || val < 0) return;
+                            setCart((prev) =>
+                              prev.map((c) =>
+                                c.productId === product.id
+                                  ? { ...c, customUnitPrice: val }
+                                  : c
+                              )
+                            );
+                          }}
+                          className="w-20 rounded-lg bg-white/15 border border-white/25 px-2 py-1 text-xs font-semibold text-white focus:outline-none focus:border-white"
+                        />
+                      </label>
+                      {isBelowCost && (
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40">
+                          Below cost
+                        </span>
+                      )}
                     </div>
 
                     <div className="flex items-center justify-between">
@@ -466,6 +500,28 @@ export function PosTerminal() {
               </div>
 
               <div className="p-5 bg-black/25 backdrop-blur-md border-t border-white/12 space-y-4">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/75 mb-1.5">
+                    Payment Method
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(['cash', 'online'] as const).map((method) => (
+                      <button
+                        key={method}
+                        type="button"
+                        onClick={() => setPaymentMethod(method)}
+                        className={`py-2 px-3 rounded-xl text-xs font-bold uppercase tracking-wide border transition-all cursor-pointer ${
+                          paymentMethod === method
+                            ? 'bg-white text-[#08777D] border-white shadow-sm'
+                            : 'bg-white/10 text-white/85 border-white/20 hover:bg-white/15'
+                        }`}
+                      >
+                        {method === 'cash' ? 'Cash' : 'Online'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="space-y-1.5 text-sm">
                   <div className="flex justify-between text-[#929EAF]">
                     <span>Total Items</span>

@@ -5,7 +5,13 @@ import Link from 'next/link';
 import {
   AlertTriangle,
   ArrowRight,
+  Banknote,
+  CreditCard,
   DollarSign,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Lock,
   Package,
   ReceiptText,
   ShoppingBag,
@@ -16,6 +22,7 @@ import { RouteGuard } from '@/components/auth/RouteGuard';
 import { RevenueChart } from '@/components/charts/RevenueChart';
 import { SaleDetailsModal } from '@/components/sales/SaleDetailsModal';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Modal } from '@/components/ui/Modal';
 import { StatCard } from '@/components/ui/StatCard';
 import { SaleOriginBadge, StockBadge } from '@/components/ui/StatusBadge';
 import { usePos } from '@/context/PosContext';
@@ -32,6 +39,103 @@ export default function AdminDashboardPage() {
   const { store, nowTimestamp, getCategoryName } = usePos();
   const [period, setPeriod] = useState<RevenuePeriod>('daily');
   const [selectedSale, setSelectedSale] = useState<Sale | null>(null);
+
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [dashPassword, setDashPassword] = useState('');
+  const [dashError, setDashError] = useState<string | null>(null);
+  const [verifying, setVerifying] = useState(false);
+  const [showProfit, setShowProfit] = useState(false);
+
+  const [pwModalOpen, setPwModalOpen] = useState(false);
+  const [curPw, setCurPw] = useState('');
+  const [newPw, setNewPw] = useState('');
+  const [pwMsg, setPwMsg] = useState<string | null>(null);
+  const [pwSaving, setPwSaving] = useState(false);
+
+  const financialBreakdown = useMemo(() => {
+    let totalRevenue = 0;
+    let totalCogs = 0;
+    let cashRevenue = 0;
+    let onlineRevenue = 0;
+    let cashCount = 0;
+    let onlineCount = 0;
+
+    for (const s of store.sales) {
+      totalRevenue += s.totalAmount;
+      const saleCost =
+        s.totalCost ??
+        s.items.reduce((acc, i) => acc + i.purchasePrice * i.quantity, 0);
+      totalCogs += saleCost;
+
+      if (s.paymentMethod === 'online') {
+        onlineCount += 1;
+        onlineRevenue += s.totalAmount;
+      } else {
+        cashCount += 1;
+        cashRevenue += s.totalAmount;
+      }
+    }
+
+    const grossProfit = Number((totalRevenue - totalCogs).toFixed(2));
+    return {
+      totalCogs: Number(totalCogs.toFixed(2)),
+      grossProfit,
+      cashRevenue: Number(cashRevenue.toFixed(2)),
+      onlineRevenue: Number(onlineRevenue.toFixed(2)),
+      cashCount,
+      onlineCount,
+    };
+  }, [store.sales]);
+
+  const handleUnlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setDashError(null);
+    setVerifying(true);
+    try {
+      const res = await fetch('/api/dashboard/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: dashPassword }),
+      });
+      const json = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        setDashError(json.error ?? 'Incorrect dashboard password.');
+      } else {
+        setIsUnlocked(true);
+        setDashPassword('');
+        setShowProfit(false);
+      }
+    } catch {
+      setDashError('Unable to verify dashboard password.');
+    } finally {
+      setVerifying(false);
+    }
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwMsg(null);
+    setPwSaving(true);
+    try {
+      const res = await fetch('/api/dashboard/auth', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword: curPw, newPassword: newPw }),
+      });
+      const json = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        setPwMsg(json.error ?? 'Failed to update password.');
+      } else {
+        setPwMsg('Dashboard password updated successfully.');
+        setCurPw('');
+        setNewPw('');
+      }
+    } catch {
+      setPwMsg('Network error updating password.');
+    } finally {
+      setPwSaving(false);
+    }
+  };
 
   const metrics = useMemo(
     () => getDashboardMetrics(store.sales, store.products, new Date(nowTimestamp)),
@@ -68,6 +172,53 @@ export default function AdminDashboardPage() {
 
   return (
     <RouteGuard allowedRole="admin">
+    {!isUnlocked ? (
+      <div className="min-h-[65vh] flex items-center justify-center p-4">
+        <div className="glass-card rounded-2xl p-6 sm:p-8 w-full max-w-md space-y-5">
+          <div className="flex items-center gap-3">
+            <div className="h-11 w-11 rounded-xl bg-[#E5F5F5] text-[#009A9F] flex items-center justify-center">
+              <Lock className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-[#172337]">
+                Admin Dashboard Locked
+              </h2>
+              <p className="text-xs text-[#64748B]">
+                Enter dashboard password to view revenue, cost of goods sold &amp; profit.
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleUnlock} className="space-y-4">
+            {dashError && (
+              <div className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-[#DC2626]">
+                {dashError}
+              </div>
+            )}
+            <div>
+              <label className="block text-xs font-semibold text-[#172337] mb-1.5">
+                Dashboard Password
+              </label>
+              <input
+                type="password"
+                value={dashPassword}
+                onChange={(e) => setDashPassword(e.target.value)}
+                placeholder="Enter dashboard password"
+                className="w-full glass-input rounded-xl px-3.5 py-2.5 text-sm"
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={verifying}
+              className="w-full glass-btn-primary rounded-xl py-2.5 px-4 text-sm font-semibold cursor-pointer disabled:opacity-60"
+            >
+              {verifying ? 'Verifying...' : 'Unlock Dashboard'}
+            </button>
+          </form>
+        </div>
+      </div>
+    ) : (
     <div className="space-y-6">
       {/* Store Overview Banner */}
       <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -108,18 +259,64 @@ export default function AdminDashboardPage() {
             <ReceiptText className="h-3.5 w-3.5" />
             <span>View Sales</span>
           </Link>
+          <button
+            type="button"
+            onClick={() => {
+              setPwMsg(null);
+              setPwModalOpen(true);
+            }}
+            className="glass-btn-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+          >
+            <KeyRound className="h-3.5 w-3.5" />
+            <span>Password</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowProfit(false);
+              setIsUnlocked(false);
+            }}
+            className="glass-btn-surface inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+          >
+            <Lock className="h-3.5 w-3.5" />
+            <span>Lock</span>
+          </button>
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        <StatCard
-          title="Total Revenue"
-          value={formatCurrency(metrics.totalRevenue)}
-          subtitle={`From ${metrics.totalSalesCount} completed sales`}
-          icon={DollarSign}
-          tone="navy"
-        />
+      {/* Profit, COGS & Payment Method Breakdown */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="relative glass-card rounded-2xl p-5 overflow-hidden">
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#16A34A]" />
+          <div className="flex items-start justify-between gap-3 pt-0.5">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+                Gross Profit
+              </p>
+              <p className="mt-2 text-2xl font-bold tracking-tight text-[#172337]">
+                {showProfit
+                  ? formatCurrency(financialBreakdown.grossProfit)
+                  : '••••••••'}
+              </p>
+              <p className="mt-1 text-xs text-[#64748B]">
+                Revenue minus Cost of Goods Sold
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowProfit((prev) => !prev)}
+              aria-label={showProfit ? 'Hide profit' : 'Show profit'}
+              className="h-10 w-10 rounded-xl bg-emerald-50 text-[#16A34A] ring-1 ring-[#16A34A]/25 flex items-center justify-center shrink-0 cursor-pointer hover:bg-emerald-100 transition-colors"
+            >
+              {showProfit ? (
+                <EyeOff className="h-5 w-5" />
+              ) : (
+                <Eye className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+        </div>
+
         <StatCard
           title="Today's Revenue"
           value={formatCurrency(metrics.todayRevenue)}
@@ -128,24 +325,10 @@ export default function AdminDashboardPage() {
           tone="success"
         />
         <StatCard
-          title="Total Sales"
-          value={metrics.totalSalesCount}
-          subtitle={`${salesOverview.totalUnitsSold} total units sold`}
-          icon={ReceiptText}
-          tone="navy"
-        />
-        <StatCard
           title="Today's Sales"
           value={metrics.todaySalesCount}
           subtitle={`Avg order: ${formatCurrency(salesOverview.avgOrder)}`}
           icon={ShoppingBag}
-          tone="slate"
-        />
-        <StatCard
-          title="Total Products"
-          value={metrics.totalProducts}
-          subtitle={`Across ${store.categories.length} categories`}
-          icon={Package}
           tone="navy"
         />
         <StatCard
@@ -227,18 +410,6 @@ export default function AdminDashboardPage() {
                 </div>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-[#08777D] border border-[#009A9F]/30">
                   {salesOverview.liveCount} live
-                </span>
-              </div>
-
-              <div className="rounded-xl bg-white/55 border border-white/75 p-3.5 flex items-center justify-between">
-                <div>
-                  <p className="text-xs text-slate-800">Demo Sample Sales</p>
-                  <p className="text-sm font-semibold text-[#172337] mt-0.5">
-                    {salesOverview.demoCount} seeded record(s)
-                  </p>
-                </div>
-                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-white/80 text-slate-700 border border-slate-300/70">
-                  Demo
                 </span>
               </div>
             </div>
@@ -442,7 +613,65 @@ export default function AdminDashboardPage() {
         sale={selectedSale}
         onClose={() => setSelectedSale(null)}
       />
+
+      <Modal
+        open={pwModalOpen}
+        onClose={() => setPwModalOpen(false)}
+        title="Change Dashboard Password"
+        subtitle="Update the password required to unlock Admin financial metrics."
+        maxWidthClass="max-w-md"
+      >
+        <form onSubmit={handleChangePassword} className="space-y-4">
+          {pwMsg && (
+            <div className="rounded-xl bg-[#E5F5F5] border border-[#009A9F]/30 px-3.5 py-2 text-xs font-medium text-[#172337]">
+              {pwMsg}
+            </div>
+          )}
+          <div>
+            <label className="block text-xs font-semibold text-[#172337] mb-1">
+              Current Password
+            </label>
+            <input
+              type="password"
+              value={curPw}
+              onChange={(e) => setCurPw(e.target.value)}
+              className="w-full glass-input rounded-xl px-3.5 py-2 text-sm"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-[#172337] mb-1">
+              New Password (min 4 chars)
+            </label>
+            <input
+              type="password"
+              value={newPw}
+              onChange={(e) => setNewPw(e.target.value)}
+              minLength={4}
+              className="w-full glass-input rounded-xl px-3.5 py-2 text-sm"
+              required
+            />
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setPwModalOpen(false)}
+              className="glass-btn-surface px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+            >
+              Close
+            </button>
+            <button
+              type="submit"
+              disabled={pwSaving}
+              className="glass-btn-primary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-60"
+            >
+              {pwSaving ? 'Saving...' : 'Update Password'}
+            </button>
+          </div>
+        </form>
+      </Modal>
     </div>
+    )}
     </RouteGuard>
   );
 }
